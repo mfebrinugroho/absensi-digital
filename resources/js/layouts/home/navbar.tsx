@@ -1,11 +1,13 @@
 import NavAppreance from '@/components/home/nav-appreance';
 import NavBrand from '@/components/home/nav-brand';
 import NavList from '@/components/home/nav-list';
-import { usePage } from '@inertiajs/react';
-import { House, ScanBarcode } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { NavItem } from '@/types';
+import { Link, usePage } from '@inertiajs/react';
+import { LogIn } from 'lucide-react';
 
-const Navbar = () => {
-    const { url } = usePage();
+const Navbar = ({ items = [] }: { items: NavItem[] }) => {
+    const page = usePage();
 
     return (
         <header className="bg-navbar text-navbar-foreground border-border sticky top-0 z-50 h-14 border-b px-4 shadow-sm md:px-12">
@@ -16,17 +18,21 @@ const Navbar = () => {
                         className="bg-background-secondary border-navbar-border hidden items-center rounded-xl border p-1 shadow-inner md:flex"
                         role="tablist"
                     >
-                        <NavList isActive={url === '/'} url={route('home')}>
-                            <House className="h-4 w-4" />
-                            <span className="hidden md:inline">Beranda</span>
-                        </NavList>
-                        <NavList isActive={url.startsWith('/scan')} url={route('scan')}>
-                            <ScanBarcode className="h-4 w-4" />
-                            <span className="hidden md:inline">Kiosk Scan</span>
-                        </NavList>
+                        {items.map((item) => (
+                            <NavList isActive={item.url === page.url} url={item.url} key={item.title}>
+                                {item.icon && <item.icon className="h-4 w-4" />}
+                                <span className="hidden md:inline">{item.title}</span>
+                            </NavList>
+                        ))}
                     </nav>
 
                     <div className="border-navbar-border flex items-center gap-1 pl-2 md:border-l">
+                        <Button asChild size="sm" variant="outline" className="font-semibold">
+                            <Link href={route('login')}>
+                                {' '}
+                                Login <LogIn />
+                            </Link>
+                        </Button>
                         <NavAppreance />
                     </div>
                 </div>
