@@ -12,9 +12,9 @@ const LandingPage = () => {
         <>
             <Head title="Landing Page" />
             <HomeLayout>
-                <MainHeroSection />
-                <MainFeaturedSection />
-                <MainUsageSection />
+                <MainHeroSection id="#hero" />
+                <MainFeaturedSection id="#feature" />
+                <MainUsageSection id="#usage" />
             </HomeLayout>
         </>
     );

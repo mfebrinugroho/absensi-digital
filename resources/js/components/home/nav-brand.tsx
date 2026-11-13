@@ -1,21 +1,38 @@
+import UseScrolled from '@/hooks/use-scrolled';
 import { Component } from 'lucide-react';
 
 const NavBrand = () => {
-    return (
-        <div className="flex items-center gap-2">
-            <div className="bg-primary text-primary-foreground ring-primary/20 flex h-9 w-9 items-center justify-center rounded-xl shadow-sm ring-2">
-                <Component className="text-primary-foreground h-4 w-4" />
-            </div>
-            <div>
-                <div className="flex items-center gap-2">
-                    <span className="text-primary text-lg font-bold tracking-tight">MI Smart Absensi</span>
-                    <span className="bg-primary-soft/30 text-primary-soft-foreground border-primary/20 hidden items-center rounded-full border px-2 py-0.5 text-xs font-semibold sm:inline-flex">
-                        MI Nurul Hikmah
-                    </span>
+    const isScrolled = UseScrolled();
+
+    if (isScrolled) {
+        return (
+            <div className="flex items-center gap-2">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 shadow-sm">
+                    <Component className="h-4 w-4 text-white" />
+                </div>
+
+                <div>
+                    <div className="flex items-center gap-2">
+                        <span className={`text-lg font-bold tracking-tight text-emerald-700`}>Made For Absence</span>
+                    </div>
                 </div>
             </div>
-        </div>
-    );
+        );
+    } else {
+        return (
+            <div className="flex items-center gap-2">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-sm">
+                    <Component className="h-4 w-4 text-emerald-700" />
+                </div>
+
+                <div>
+                    <div className="flex items-center gap-2">
+                        <span className="text-lg font-bold tracking-tight text-white">Made For Absence</span>
+                    </div>
+                </div>
+            </div>
+        );
+    }
 };
 
 export default NavBrand;

@@ -1,8 +1,8 @@
-import BottomNav from '@/layouts/home/bottom-nav';
-import Footer from '@/layouts/home/footer';
 import Navbar from '@/layouts/home/navbar';
 import { NavItem } from '@/types';
 import { House, ScanBarcode } from 'lucide-react';
+import BottomNav from './home/bottom-nav';
+import Footer from './home/footer';
 
 const navItems: NavItem[] = [
     {
@@ -19,11 +19,13 @@ const navItems: NavItem[] = [
 
 const HomeLayout = ({ children }: { children: React.ReactNode }) => {
     return (
-        <div className="bg-background text-foreground flex min-h-screen flex-col font-sans">
-            <Navbar items={navItems} />
-            <main className="bg-background-secondary flex-1">{children}</main>
-            <Footer />
-            <BottomNav items={navItems} />
+        <div className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
+            <div className="animate-fadeIn">
+                <Navbar items={navItems} />
+                <main className="flex-1">{children}</main>
+                <Footer />
+                <BottomNav items={navItems} />
+            </div>
         </div>
     );
 };

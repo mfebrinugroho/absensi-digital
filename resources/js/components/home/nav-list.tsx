@@ -1,3 +1,4 @@
+import UseScrolled from '@/hooks/use-scrolled';
 import { Link } from '@inertiajs/react';
 import React from 'react';
 
@@ -7,12 +8,13 @@ interface NavListProps {
     url: string;
 }
 
-const NavList = ({ children, isActive, url }: NavListProps) => {
+const NavList = ({ children, url }: NavListProps) => {
+    const isScrolled = UseScrolled();
+
     return (
         <Link
             href={url}
-            role="tab"
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${isActive ? 'bg-navbar text-primary shadow-sm' : 'hover:text-primary'}`}
+            className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isScrolled ? 'hover:bg-primary hover:text-primary-foreground text-emerald-700' : 'text-white hover:bg-white hover:text-emerald-700'}`}
         >
             {children}
         </Link>

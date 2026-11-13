@@ -10,9 +10,7 @@ const BottomNavList = ({ isActive = false, children, url }: BottomNavProps) => {
     return (
         <Link
             href={url}
-            className={`flex flex-col items-center justify-center rounded-xl px-4 py-1 ${
-                isActive ? 'bg-primary text-primary-foreground' : 'text-neutral'
-            }`}
+            className={`flex flex-col items-center justify-center rounded-xl px-4 py-1 ${isActive ? 'bg-emerald-700 text-white shadow-md' : 'text-emerald-700'}`}
         >
             {children}
         </Link>
