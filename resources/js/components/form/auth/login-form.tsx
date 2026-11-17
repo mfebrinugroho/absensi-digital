@@ -1,16 +1,45 @@
+import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { useHandleErrors } from '@/hooks/use-handle-errors';
 import { cn } from '@/lib/utils';
+import { LoginFormProps, loginSchema } from '@/schemas/login.schema';
+import { useForm } from '@inertiajs/react';
 import { ArrowRight, Lock, User } from 'lucide-react';
+import { FormEvent } from 'react';
 
 export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) {
+    const form = useForm<LoginFormProps>({
+        email: '',
+        password: '',
+    });
+
+    const handleErrors = useHandleErrors<LoginFormProps>(form.setError, form.clearErrors);
+
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        const result = loginSchema.safeParse(form.data);
+
+        if (!result.success) {
+            handleErrors(result.error);
+            return;
+        }
+
+        form.post(route('login'), {
+            onError: () => {
+                form.reset('password');
+            },
+        });
+    };
+
     return (
         <div className={cn('flex flex-col gap-6', className)} {...props}>
             <Card className="bg-background overflow-hidden p-0">
                 <CardContent className="grid p-0 md:grid-cols-2">
-                    <form className="p-6 md:p-8">
+                    <form className="p-6 md:p-8" onSubmit={handleSubmit}>
                         <FieldGroup>
                             <div className="flex flex-col items-start gap-2">
                                 <h1 className="text-neutral text-2xl font-bold">Selamat Datang</h1>
@@ -22,14 +51,17 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
                                 </FieldLabel>
                                 <div className="relative">
                                     <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                                        <User className="h-5 w-5" />
+                                        <User className="top-0 h-5 w-5" />
                                     </div>
                                     <Input
-                                        type="text"
                                         id="email"
+                                        type="email"
+                                        value={form.data.email}
+                                        onChange={(e) => form.setData('email', e.target.value)}
                                         placeholder="Masukkan email anda.."
                                         className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pr-4 pl-10 text-sm transition-all duration-200 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                                     />
+                                    <InputError message={form.errors.email} />
                                 </div>
                             </Field>
                             <Field>
@@ -49,9 +81,12 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
                                     <Input
                                         type="password"
                                         id="password"
+                                        value={form.data.password}
+                                        onChange={(e) => form.setData('password', e.target.value)}
                                         placeholder="••••••••"
                                         className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pr-4 pl-10 text-sm transition-all duration-200 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                                     />
+                                    <InputError message={form.errors.password} />
                                 </div>
                             </Field>
                             <Field>
@@ -70,9 +105,9 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
                     </form>
                     <div className="bg-muted relative hidden md:block">
                         <img
-                            src="/placeholder.svg"
+                            src="https://pub-86e881ff63614287bc220738e7947bc5.r2.dev/images/siswa.avif"
                             alt="Image"
-                            className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
+                            className="absolute inset-0 h-full w-full overflow-clip object-cover"
                         />
                     </div>
                 </CardContent>

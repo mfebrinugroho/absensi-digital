@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\SchoolClassController;
+use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -15,6 +17,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
+
+    Route::resource('school-classes', SchoolClassController::class);
+    Route::resource('students', StudentController::class);
 });
 
 require __DIR__ . '/settings.php';
