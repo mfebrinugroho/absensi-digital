@@ -1,5 +1,16 @@
 import { LucideIcon } from 'lucide-react';
 
+export interface User {
+    id: number;
+    name: string;
+    email: string;
+    avatar?: string;
+    email_verified_at: string | null;
+    created_at: string;
+    updated_at: string;
+    [key: string]: unknown; // This allows for additional properties...
+}
+
 export interface Auth {
     user: User;
 }
@@ -28,13 +39,19 @@ export interface SharedData {
     [key: string]: unknown;
 }
 
-export interface User {
-    id: number;
-    name: string;
-    email: string;
-    avatar?: string;
-    email_verified_at: string | null;
-    created_at: string;
-    updated_at: string;
-    [key: string]: unknown; // This allows for additional properties...
+export interface Link {
+    url: string | null;
+    label: string;
+    active: boolean;
+}
+
+export interface ResponsePagination<T> {
+    current_page: number;
+    data: T[];
+    from: number;
+    last_page: number;
+    links: Link[];
+    per_page: number;
+    to: number;
+    total: number;
 }

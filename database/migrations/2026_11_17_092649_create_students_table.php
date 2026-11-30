@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('students', function (Blueprint $table) {
             $table->id();
+            $table->uuid('uuid')->unique();
             $table->string('nis', 20)->unique();
             $table->string('nisn', 20)->nullable()->unique();
             $table->string('name', 100);
