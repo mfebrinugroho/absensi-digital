@@ -3,12 +3,15 @@ import SearchInput from '@/components/input/search-input';
 import PaginationTable from '@/components/table/pagination-table';
 import PerPage from '@/components/table/per-page';
 import ListSchoolClass from '@/components/table/school-class/list-school-class';
+import { Button } from '@/components/ui/button';
 import { useDataTable } from '@/hooks/use-data-table';
 import AppLayout from '@/layouts/app-layout';
 import { BreadcrumbItem, ResponsePagination } from '@/types';
 import { SchoolClass } from '@/types/school-class.type';
 import { Head } from '@inertiajs/react';
-import { Pencil } from 'lucide-react';
+import { CirclePlus, Pencil } from 'lucide-react';
+import { useState } from 'react';
+import SchoolClassDialog from './school-class-dialog';
 
 const breadcrumbs: BreadcrumbItem[] = [
   {
@@ -42,12 +45,28 @@ const Index = ({ schoolClasses, statistics, filters }: Props) => {
     defaultPerPage: 5,
     debounce: 300,
   });
+  const [openAdd, setOpenAdd] = useState(false);
+
+  const handleClick = () => {
+    console.log('add new class');
+    setOpenAdd(true);
+  };
 
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
       <Head title="Kelola Kelas" />
 
       <div className="w-full space-y-4 p-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-col gap-1">
+            <h1 className="text-2xl font-bold tracking-tight">Kelola Kelas</h1>
+            <p className="text-muted-foreground text-sm">Kelola data kelas sekolah</p>
+          </div>
+          <Button size="sm" variant="default" onClick={handleClick} className="flex cursor-pointer items-center gap-2">
+            <CirclePlus className="h-4 w-4" /> Tambah Kelas
+          </Button>
+        </div>
+
         <div className="mb-8 grid w-full grid-cols-4 gap-4">
           <StatsCard title="Total Kelas" value={statistics.total_classes} description="Kelas terdaftar" icon={Pencil} />
 
@@ -56,21 +75,6 @@ const Index = ({ schoolClasses, statistics, filters }: Props) => {
 
         <div className="flex flex-row gap-2">
           <SearchInput value={search} onChange={setSearch} />
-
-          {/* <DropdownMenu>
-            <DropdownMenuTrigger asChild className="shadow-md dark:border-white/20 dark:shadow-black/80">
-              <Button size="sm" className="w-12" variant="outline" aria-label="Filter">
-                <SlidersHorizontal className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-40">
-              <DropdownMenuLabel>Filter</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => {}}>Nama</DropdownMenuItem>
-              <DropdownMenuItem onClick={() => {}}>Tingkatan</DropdownMenuItem>
-              <DropdownMenuItem onClick={() => {}}>Kelas</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu> */}
         </div>
 
         <div className="overflow-hidden rounded-xl border shadow-md dark:border-white/20 dark:shadow-black/80">
@@ -82,6 +86,8 @@ const Index = ({ schoolClasses, statistics, filters }: Props) => {
           <PaginationTable links={schoolClasses.links} />
         </div>
       </div>
+
+      <SchoolClassDialog open={openAdd} onOpenChange={setOpenAdd} />
     </AppLayout>
   );
 };
