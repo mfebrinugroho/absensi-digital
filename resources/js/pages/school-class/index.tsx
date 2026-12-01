@@ -11,6 +11,7 @@ import { SchoolClass } from '@/types/school-class.type';
 import { Head } from '@inertiajs/react';
 import { CirclePlus, Pencil } from 'lucide-react';
 import { useState } from 'react';
+import SchoolClassDelete from './school-class-delete';
 import SchoolClassDialog from './school-class-dialog';
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -62,7 +63,12 @@ const Index = ({ schoolClasses, statistics, filters }: Props) => {
             <h1 className="text-2xl font-bold tracking-tight">Kelola Kelas</h1>
             <p className="text-muted-foreground text-sm">Kelola data kelas sekolah</p>
           </div>
-          <Button size="sm" variant="default" onClick={handleClick} className="flex cursor-pointer items-center gap-2">
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={handleClick}
+            className="flex cursor-pointer items-center gap-2 shadow-md dark:border-white/20 dark:shadow-black/80"
+          >
             <CirclePlus className="h-4 w-4" /> Tambah Kelas
           </Button>
         </div>
@@ -88,6 +94,7 @@ const Index = ({ schoolClasses, statistics, filters }: Props) => {
       </div>
 
       <SchoolClassDialog open={openAdd} onOpenChange={setOpenAdd} />
+      <SchoolClassDelete />
     </AppLayout>
   );
 };

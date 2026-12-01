@@ -55,9 +55,13 @@ class SchoolClassController extends Controller
 
     public function store(SchoolClassRequest $request): RedirectResponse
     {
-        $this->schoolClassService->create($request->validated());
+        $validatedData = $request->validated();
 
-        return to_route('school-classes.index')->with('success', 'Kelas berhasil ditambahkan.');
+        $this->schoolClassService->create($validatedData);
+
+        return redirect()
+            ->route('school-classes.index')
+            ->with('success', 'Kelas berhasil ditambahkan.');
     }
 
     public function show(SchoolClass $schoolClass): Response

@@ -47,11 +47,14 @@ class SchoolClassService
     /**
      * Create a school class from validated request data.
      *
-     * @param array{name: string, grade: string, major?: string|null, room?: string|null} $attributes
+     * @param array{name: string, grade: string, major?: string|null, room?: string|null} $data
      */
-    public function create(array $attributes): SchoolClass
+    public function create(array $data): SchoolClass
     {
-        return SchoolClass::query()->create($attributes);
+        $schoolClass = SchoolClass::create($data);
+
+        return $schoolClass;
+        // return SchoolClass::query()->create($data);
     }
 
     /**

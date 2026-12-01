@@ -1,40 +1,44 @@
-import { Button } from '@/components/ui/button';
-import { Field, FieldGroup } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { SchoolClassesForm, schoolClassesSchema } from '@/schemas/school-classes.schema';
+import { useForm } from '@inertiajs/react';
+import { FormEvent } from 'react';
+import FormSchoolClasses from './form-school-classes';
 
-const CreateFormSchoolClasses = () => {
-  return (
-    <form>
-      <FieldGroup>
-        <Field>
-          <Label htmlFor="name-1">Nama</Label>
-          <Input id="name-1" name="name" defaultValue="Pedro Duarte" />
-        </Field>
-        <Field>
-          <Label htmlFor="username-1">Tingkatan</Label>
-          <Input id="username-1" name="username" defaultValue="@peduarte" />
-        </Field>
-        <Field>
-          <Label htmlFor="username-1">Jurusan</Label>
-          <Input id="username-1" name="username" defaultValue="@peduarte" />
-        </Field>
-        <Field>
-          <Label htmlFor="username-1">Ruangan</Label>
-          <Input id="username-1" name="username" defaultValue="@peduarte" />
-        </Field>
-      </FieldGroup>
+interface Props {
+  onSuccess: () => void;
+}
 
-      <div className="mt-4 flex items-center justify-end gap-4">
-        <Button variant="destructive" size="sm" className="w-24 cursor-pointer">
-          Batal
-        </Button>
-        <Button type="submit" size="sm" className="w-24 cursor-pointer">
-          Simpan
-        </Button>
-      </div>
-    </form>
-  );
+const CreateFormSchoolClasses = ({ onSuccess }: Props) => {
+  const form = useForm<SchoolClassesForm>({
+    name: '',
+    grade: '',
+    major: '',
+    room: '',
+  });
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const result = schoolClassesSchema.safeParse(form.data);
+
+    if (!result.success) {
+      form.clearErrors();
+
+      const errors = result.error.flatten().fieldErrors;
+
+      Object.entries(errors).forEach(([field, messages]) => {
+        if (messages?.length) {
+          form.setError(field as keyof SchoolClassesForm, messages[0]);
+        }
+      });
+
+      return;
+    }
+
+    form.post(route('school-classes.store'), {
+      onSuccess,
+    });
+  };
+
+  return <FormSchoolClasses form={form} onSubmit={handleSubmit} />;
 };
 
 export default CreateFormSchoolClasses;
