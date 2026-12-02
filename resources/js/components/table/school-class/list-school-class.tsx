@@ -31,7 +31,7 @@ const ListSchoolClass = ({ schoolClasses, sort, direction, onChange }: Props) =>
 
   return (
     <Table>
-      <TableHeader>
+      <TableHeader className="bg-muted">
         <TableRow>
           {headerColumns.map((column) => (
             <TableHead key={column.key} className={column.className}>
@@ -65,7 +65,7 @@ const ListSchoolClass = ({ schoolClasses, sort, direction, onChange }: Props) =>
         ) : (
           schoolClasses.data.map((item, index) => (
             <TableRow key={item.id}>
-              <TableCell className="text-muted-foreground font-medium">{schoolClasses.from + index}</TableCell>
+              <TableCell>{schoolClasses.from + index}</TableCell>
               <TableCell className="font-semibold">{item.name}</TableCell>
               <TableCell>
                 <Badge>{item.grade}</Badge>

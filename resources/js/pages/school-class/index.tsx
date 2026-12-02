@@ -49,7 +49,6 @@ const Index = ({ schoolClasses, statistics, filters }: Props) => {
   const [openAdd, setOpenAdd] = useState(false);
 
   const handleClick = () => {
-    console.log('add new class');
     setOpenAdd(true);
   };
 
@@ -64,7 +63,7 @@ const Index = ({ schoolClasses, statistics, filters }: Props) => {
             <p className="text-muted-foreground text-sm">Kelola data kelas sekolah</p>
           </div>
           <Button
-            size="sm"
+            size="lg"
             variant="outline"
             onClick={handleClick}
             className="flex cursor-pointer items-center gap-2 shadow-md dark:border-white/20 dark:shadow-black/80"

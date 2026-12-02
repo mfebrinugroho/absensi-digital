@@ -8,7 +8,7 @@ interface Props {
 
 const SearchInput = ({ value, onChange }: Props) => {
   return (
-    <InputGroup className="rounded-full shadow-md dark:border-white/20 dark:shadow-black/80">
+    <InputGroup className="rounded-full px-2 py-4 shadow-md dark:border-white/20 dark:shadow-black/80">
       <InputGroupInput
         id="inline-start-input"
         className="text-muted-foreground text-sm"
