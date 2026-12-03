@@ -8,11 +8,12 @@ import { useDataTable } from '@/hooks/use-data-table';
 import AppLayout from '@/layouts/app-layout';
 import { BreadcrumbItem, ResponsePagination } from '@/types';
 import { SchoolClass } from '@/types/school-class.type';
-import { Head } from '@inertiajs/react';
+import { Head, useForm } from '@inertiajs/react';
 import { CirclePlus, Pencil } from 'lucide-react';
 import { useState } from 'react';
+import SchoolClassCreate from './school-class-create';
 import SchoolClassDelete from './school-class-delete';
-import SchoolClassDialog from './school-class-dialog';
+import SchoolClassEdit from './school-class-edit';
 
 const breadcrumbs: BreadcrumbItem[] = [
   {
@@ -46,10 +47,37 @@ const Index = ({ schoolClasses, statistics, filters }: Props) => {
     defaultPerPage: 5,
     debounce: 300,
   });
-  const [openAdd, setOpenAdd] = useState(false);
 
-  const handleClick = () => {
-    setOpenAdd(true);
+  const { delete: destroy, processing } = useForm();
+  const [openCreate, setOpenCreate] = useState(false);
+  const [openEdit, setOpenEdit] = useState(false);
+  const [openDel, setOpenDel] = useState(false);
+  const [selectedSchoolClass, setSelectedSchoolClass] = useState<SchoolClass | null>(null);
+
+  const handleOpenCreate = () => {
+    setOpenCreate(true);
+  };
+
+  const handleOpenEdit = (schoolClass: SchoolClass) => {
+    setSelectedSchoolClass(schoolClass);
+    setOpenEdit(true);
+  };
+
+  const handleOpenDelete = (schoolClass: SchoolClass) => {
+    setSelectedSchoolClass(schoolClass);
+    setOpenDel(true);
+  };
+
+  const handleDelete = () => {
+    if (!selectedSchoolClass || processing) return;
+
+    destroy(route('school-classes.destroy', selectedSchoolClass.id), {
+      preserveScroll: true,
+      onSuccess: () => {
+        setOpenDel(false);
+        setSelectedSchoolClass(null);
+      },
+    });
   };
 
   return (
@@ -64,8 +92,8 @@ const Index = ({ schoolClasses, statistics, filters }: Props) => {
           </div>
           <Button
             size="lg"
-            variant="outline"
-            onClick={handleClick}
+            variant="default"
+            onClick={handleOpenCreate}
             className="flex cursor-pointer items-center gap-2 shadow-md dark:border-white/20 dark:shadow-black/80"
           >
             <CirclePlus className="h-4 w-4" /> Tambah Kelas
@@ -83,7 +111,14 @@ const Index = ({ schoolClasses, statistics, filters }: Props) => {
         </div>
 
         <div className="overflow-hidden rounded-xl border shadow-md dark:border-white/20 dark:shadow-black/80">
-          <ListSchoolClass schoolClasses={schoolClasses} sort={filters.sort} direction={filters.direction} onChange={handleSort} />
+          <ListSchoolClass
+            schoolClasses={schoolClasses}
+            sort={filters.sort}
+            direction={filters.direction}
+            onChange={handleSort}
+            handleDelete={handleOpenDelete}
+            handleEdit={handleOpenEdit}
+          />
         </div>
 
         <div className="flex items-center justify-between gap-2">
@@ -92,8 +127,16 @@ const Index = ({ schoolClasses, statistics, filters }: Props) => {
         </div>
       </div>
 
-      <SchoolClassDialog open={openAdd} onOpenChange={setOpenAdd} />
-      <SchoolClassDelete />
+      <SchoolClassCreate open={openCreate} onOpenChange={setOpenCreate} />
+      <SchoolClassEdit open={openEdit} onOpenChange={setOpenEdit} schoolClass={selectedSchoolClass} />
+
+      <SchoolClassDelete
+        open={openDel}
+        onOpenChange={setOpenDel}
+        handleDelete={handleDelete}
+        schoolClass={selectedSchoolClass}
+        isDeleting={processing}
+      />
     </AppLayout>
   );
 };

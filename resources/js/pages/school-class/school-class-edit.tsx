@@ -1,13 +1,15 @@
-import CreateFormSchoolClasses from '@/components/form/school-classes/create-form-school-classes';
+import EditFormSchoolClasses from '@/components/form/school-classes/edit-form-school-classes';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { SchoolClass } from '@/types/school-class.type';
 import { GraduationCap } from 'lucide-react';
 
 interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  schoolClass: SchoolClass | null;
 }
 
-const SchoolClassDialog = ({ open, onOpenChange }: Props) => {
+const SchoolClassEdit = ({ open, onOpenChange, schoolClass }: Props) => {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="border-border/70 gap-6 rounded-2xl p-6 shadow-2xl sm:max-w-md sm:p-7">
@@ -17,19 +19,17 @@ const SchoolClassDialog = ({ open, onOpenChange }: Props) => {
               <GraduationCap className="size-5" aria-hidden="true" />
             </div>
             <div className="space-y-1.5">
-              <DialogTitle className="text-xl font-semibold tracking-tight">Tambah Kelas</DialogTitle>
-              <DialogDescription className="max-w-xs leading-relaxed">
-                Lengkapi informasi kelas baru untuk menambahkannya ke data sekolah.
-              </DialogDescription>
+              <DialogTitle className="text-xl font-semibold tracking-tight">Edit Kelas</DialogTitle>
+              <DialogDescription className="max-w-xs leading-relaxed">Perbarui informasi kelas untuk memperbarui data sekolah.</DialogDescription>
             </div>
           </div>
           <div className="bg-border/70 h-px w-full" aria-hidden="true" />
         </DialogHeader>
 
-        <CreateFormSchoolClasses onSuccess={() => onOpenChange(false)} />
+        <EditFormSchoolClasses onSuccess={() => onOpenChange(false)} schoolClass={schoolClass} />
       </DialogContent>
     </Dialog>
   );
 };
 
-export default SchoolClassDialog;
+export default SchoolClassEdit;

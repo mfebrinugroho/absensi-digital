@@ -65,7 +65,7 @@ const FormSchoolClasses = ({ form, onSubmit }: Props) => {
         </Field>
       </FieldGroup>
 
-      <div className="border-border/70 mt-6 flex flex-col-reverse gap-2 border-t pt-5 sm:flex-row sm:justify-end">
+      <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <DialogClose asChild>
           <Button variant="outline" size="default" className="w-full cursor-pointer rounded-xl sm:w-auto sm:min-w-24">
             Batal

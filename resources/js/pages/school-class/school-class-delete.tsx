@@ -8,30 +8,50 @@ import {
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
+import { SchoolClass } from '@/types/school-class.type';
 import { Trash2Icon } from 'lucide-react';
 
-const SchoolClassDelete = () => {
+interface Props {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  handleDelete: () => void;
+  schoolClass: SchoolClass | null;
+  isDeleting: boolean;
+}
+
+const SchoolClassDelete = ({ open, onOpenChange, handleDelete, schoolClass, isDeleting }: Props) => {
   return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="destructive">Delete Chat</Button>
-      </AlertDialogTrigger>
+    <AlertDialog
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (isDeleting) return;
+        onOpenChange(nextOpen);
+      }}
+    >
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
           <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
             <Trash2Icon />
           </AlertDialogMedia>
-          <AlertDialogTitle>Delete chat?</AlertDialogTitle>
+          <AlertDialogTitle>Hapus Kelas?</AlertDialogTitle>
           <AlertDialogDescription>
-            This will permanently delete this chat conversation. View <a href="#">Settings</a> delete any memories saved during this chat.
+            Apakah anda yakin ingin menghapus kelas <span className="font-semibold">{schoolClass?.name}</span>? Kelas yang sudah dihapus tidak dapat
+            dikembalikan.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
-          <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
+          <AlertDialogCancel variant="outline">Batal</AlertDialogCancel>
+          <AlertDialogAction
+            variant="destructive"
+            onClick={(e) => {
+              e.preventDefault();
+              handleDelete();
+            }}
+            disabled={isDeleting}
+          >
+            {isDeleting ? 'Menghapus...' : 'Hapus'}
+          </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

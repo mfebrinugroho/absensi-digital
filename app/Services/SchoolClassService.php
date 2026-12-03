@@ -7,14 +7,11 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class SchoolClassService
 {
-    /**
-     * Return a paginated list of classes with their student counts.
-     */
     public function paginate(
         int $perPage = 10,
         string $search = '',
-        string $sort = 'name',
-        string $direction = 'asc'
+        string $sort = 'updated_at',
+        string $direction = 'desc'
     ): LengthAwarePaginator {
 
         $sortableColumns = [
@@ -22,6 +19,7 @@ class SchoolClassService
             'grade',
             'major',
             'room',
+            'updated_at',
         ];
 
         $query = SchoolClass::query()
@@ -29,7 +27,8 @@ class SchoolClassService
             ->when($search, function ($query, $search) {
                 $query->where(function ($query) use ($search) {
                     $query->where('name', 'like', "%{$search}%")
-                        ->orWhere('grade', 'like', "%{$search}%");
+                        ->orWhere('grade', 'like', "%{$search}%")
+                        ->orWhere('room', 'like', "%{$search}%");
                 });
             });
 
@@ -39,39 +38,27 @@ class SchoolClassService
                 : 'asc';
 
             $query->orderBy($sort, $direction);
+        } else {
+            $query->orderBy('updated_at', 'desc');
         }
 
         return $query->paginate($perPage)->onEachSide(1)->withQueryString();
     }
 
-    /**
-     * Create a school class from validated request data.
-     *
-     * @param array{name: string, grade: string, major?: string|null, room?: string|null} $data
-     */
     public function create(array $data): SchoolClass
     {
         $schoolClass = SchoolClass::create($data);
 
         return $schoolClass;
-        // return SchoolClass::query()->create($data);
     }
 
-    /**
-     * Update a school class from validated request data.
-     *
-     * @param array{name: string, grade: string, major?: string|null, room?: string|null} $attributes
-     */
-    public function update(SchoolClass $schoolClass, array $attributes): SchoolClass
+    public function update(SchoolClass $schoolClass, array $data): SchoolClass
     {
-        $schoolClass->update($attributes);
+        $schoolClass->update($data);
 
         return $schoolClass->refresh();
     }
 
-    /**
-     * Delete a school class.
-     */
     public function delete(SchoolClass $schoolClass): bool
     {
         if ($schoolClass->students()->exists()) {

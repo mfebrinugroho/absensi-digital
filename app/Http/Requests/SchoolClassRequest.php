@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class SchoolClassRequest extends FormRequest
 {
@@ -22,11 +22,19 @@ class SchoolClassRequest extends FormRequest
      */
     public function rules(): array
     {
+        $schoolClass = $this->route('school_class');
+
         return [
             'name' => ['required', 'string', 'max:50'],
             'grade' => ['required', 'string', 'max:20'],
             'major' => ['nullable', 'string', 'max:100'],
-            'room' => ['nullable', 'string', 'max:50'],
+            'room' => [
+                'nullable',
+                'string',
+                'max:50',
+                Rule::unique('school_classes', 'room')
+                    ->ignore($schoolClass?->id),
+            ],
         ];
     }
 
@@ -41,6 +49,7 @@ class SchoolClassRequest extends FormRequest
             'major.max' => 'Jurusan Kelas maksimal 50 karakter.',
             'room.required' => 'Ruang Kelas wajib diisi.',
             'room.max' => 'Ruang Kelas maksimal 50 karakter.',
+            'room.unique' => 'Ruangan ini sudah digunakan oleh kelas lain.',
         ];
     }
 }

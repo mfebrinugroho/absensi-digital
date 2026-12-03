@@ -9,9 +9,11 @@ interface Props {
   sort?: string;
   direction?: string;
   onChange: (value: string) => void;
+  handleDelete: (schoolClass: SchoolClass) => void;
+  handleEdit: (schoolClass: SchoolClass) => void;
 }
 
-const ListSchoolClass = ({ schoolClasses, sort, direction, onChange }: Props) => {
+const ListSchoolClass = ({ schoolClasses, sort, direction, onChange, handleDelete, handleEdit }: Props) => {
   const headerColumns = [
     { key: 'number', label: '#', sortable: false, className: 'w-16' },
     { key: 'name', label: 'Nama Kelas', sortable: true },
@@ -20,14 +22,6 @@ const ListSchoolClass = ({ schoolClasses, sort, direction, onChange }: Props) =>
     { key: 'room', label: 'Ruangan', sortable: true },
     { key: 'action', label: 'Aksi', sortable: false, className: 'w-32 text-right' },
   ];
-
-  const handleEdit = (item: SchoolClass) => {
-    console.log('Edit:', item);
-  };
-
-  const handleDelete = (item: SchoolClass) => {
-    console.log('Delete:', item);
-  };
 
   return (
     <Table>
