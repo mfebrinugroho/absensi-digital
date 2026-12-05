@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class Student extends Model
 {
@@ -24,6 +25,18 @@ class Student extends Model
         'photo',
         'status',
     ];
+
+    protected static function booted(): void
+    {
+        static::creating(function ($schoolClass) {
+            $schoolClass->uuid = (string) Str::uuid();
+        });
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'uuid';
+    }
 
     protected function casts(): array
     {

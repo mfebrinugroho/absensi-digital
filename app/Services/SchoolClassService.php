@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\SchoolClass;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Collection;
 
 class SchoolClassService
 {
@@ -66,5 +67,12 @@ class SchoolClassService
         }
 
         return (bool) $schoolClass->delete();
+    }
+
+    public function getAll(): Collection
+    {
+        return SchoolClass::select('id', 'name', 'major')
+            ->orderBy('name', 'asc')
+            ->get();
     }
 }

@@ -2,34 +2,67 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StudentRequest;
 use App\Models\Student;
+use App\Services\SchoolClassService;
+use App\Services\StudentService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class StudentController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function __construct(
+        private readonly StudentService $studentService,
+        private readonly SchoolClassService $schoolClassService
+    ) {}
+
+    public function index(Request $request): Response
     {
-        return Inertia::render('student/index');
+        $perPage = $request->integer('per_page', 5);
+        $search = $request->string('search')->toString();
+
+        $sort = $request->string('sort')->toString();
+        $direction = $request->string('direction', 'asc')->toString();
+
+        return Inertia::render('students/index', [
+            'students' => $this->studentService->paginate(
+                $perPage,
+                $search,
+                $sort,
+                $direction
+            ),
+            'filters' => [
+                'search' => $search,
+                'per_page' => $perPage,
+                'sort' => $sort,
+                'direction' => $direction
+            ],
+        ]);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(): Response
     {
-        //
+        return Inertia::render('students/create', [
+            'schoolClasses' => $this->schoolClassService->getAll(),
+        ]);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StudentRequest $request)
     {
-        //
+        $validatedData = $request->validated();
+
+        $this->studentService->create($validatedData);
+
+        return redirect()
+            ->route('students.index')
+            ->with('success', 'Siswa berhasil ditambahkan.');
     }
 
     /**

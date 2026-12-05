@@ -18,14 +18,14 @@ return new class extends Migration
             $table->string('nisn', 20)->nullable()->unique();
             $table->string('name', 100);
             $table->enum('gender', ['male', 'female']);
-            $table->string('birth_place', 100)->nullable();
-            $table->date('birth_date')->nullable();
+            $table->string('birth_place', 100);
+            $table->date('birth_date');
             $table->text('address')->nullable();
             $table->string('phone', 20)->nullable();
             $table->string('email')->nullable();
             $table->foreignId('school_class_id')->constrained()->restrictOnDelete();
-            $table->string('parent_name', 100)->nullable();
-            $table->string('parent_phone', 20)->nullable();
+            $table->string('parent_name', 100);
+            $table->string('parent_phone', 20);
             $table->string('photo')->nullable();
             $table->enum('status', [
                 'active',

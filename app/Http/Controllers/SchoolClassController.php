@@ -22,7 +22,7 @@ class SchoolClassController extends Controller
         $sort = $request->string('sort')->toString();
         $direction = $request->string('direction', 'asc')->toString();
 
-        return Inertia::render('school-class/index', [
+        return Inertia::render('school-classes/index', [
             'schoolClasses' => $this->schoolClassService->paginate(
                 $perPage,
                 $search,
@@ -79,5 +79,12 @@ class SchoolClassController extends Controller
         return redirect()
             ->route('school-classes.index')
             ->with('success', 'Kelas berhasil dihapus.');
+    }
+
+    public function show(SchoolClass $schoolClass)
+    {
+        return Inertia::render('school-classes/show', [
+            'schoolClass' => $schoolClass,
+        ]);
     }
 }

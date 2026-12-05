@@ -2,7 +2,8 @@ import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ResponsePagination } from '@/types';
 import { SchoolClass } from '@/types/school-class.type';
-import { Badge, ChevronDown, ChevronsUpDown, ChevronUp, Pencil, Trash2 } from 'lucide-react';
+import { Link } from '@inertiajs/react';
+import { Badge, ChevronDown, ChevronsUpDown, ChevronUp, Eye, Pencil, Trash2 } from 'lucide-react';
 
 interface Props {
   schoolClasses: ResponsePagination<SchoolClass>;
@@ -70,6 +71,11 @@ const ListSchoolClass = ({ schoolClasses, sort, direction, onChange, handleDelet
                 <div className="flex justify-end gap-1">
                   <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(item)} title="Edit">
                     <Pencil className="h-4 w-4" />
+                  </Button>
+                  <Button variant="ghost" size="icon" className="h-8 w-8" title="Show" asChild>
+                    <Link href={route('school-classes.show', item.uuid)}>
+                      <Eye className="h-4 w-4" />
+                    </Link>
                   </Button>
                   <Button
                     variant="ghost"

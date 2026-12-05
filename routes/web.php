@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\SchoolClassController;
 use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
@@ -21,6 +22,15 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('school-classes', SchoolClassController::class);
     Route::resource('students', StudentController::class);
 });
+
+Route::get('/attendances/scanner', function () {
+    return Inertia::render('attendances/scanner');
+})->name('attendances.scanner');
+
+Route::post('/attendances/scan', [
+    AttendanceController::class,
+    'scan',
+])->name('attendances.scan');
 
 require __DIR__ . '/settings.php';
 require __DIR__ . '/auth.php';
