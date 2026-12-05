@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('attendances', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('school_class_id')->constrained('school_classes')->cascadeOnDelete();
+            $table->foreignId('student_id')->constrained('students')->cascadeOnDelete();
             $table->date('date');
             $table->time('time');
             $table->enum('status', [
@@ -22,7 +22,7 @@ return new class extends Migration
                 'absent',
             ])->default('present');
             $table->timestamps();
-            $table->unique(['school_class_id', 'date']);
+            $table->unique(['student_id', 'date']);
         });
     }
 

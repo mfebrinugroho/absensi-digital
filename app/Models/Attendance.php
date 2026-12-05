@@ -7,14 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 class Attendance extends Model
 {
     protected $fillable = [
-        'school_class_id',
+        'student_id',
         'date',
         'time',
         'status',
     ];
 
-    public function schoolClass()
+    public function student()
     {
-        return $this->belongsTo(SchoolClass::class);
+        return $this->belongsTo(Student::class);
     }
 }

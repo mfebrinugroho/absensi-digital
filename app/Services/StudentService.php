@@ -58,7 +58,7 @@ class StudentService
 
     public function delete(Student $student): bool
     {
-        if ($student->schoolClass()->exists()) {
+        if (!$student->exists()) {
             return false;
         }
 

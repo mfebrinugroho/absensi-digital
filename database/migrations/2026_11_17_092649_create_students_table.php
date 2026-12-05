@@ -23,7 +23,7 @@ return new class extends Migration
             $table->text('address')->nullable();
             $table->string('phone', 20)->nullable();
             $table->string('email')->nullable();
-            $table->foreignId('school_class_id')->constrained()->restrictOnDelete();
+            $table->foreignId('school_class_id')->nullable()->constrained()->restrictOnDelete();
             $table->string('parent_name', 100);
             $table->string('parent_phone', 20);
             $table->string('photo')->nullable();
@@ -32,6 +32,7 @@ return new class extends Migration
                 'inactive',
                 'graduated'
             ])->default('active');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

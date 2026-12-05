@@ -58,20 +58,20 @@ const ListStudent = ({ students, sort, direction, onChange, handleDelete, handle
             </TableCell>
           </TableRow>
         ) : (
-          students.data.map((item, index) => (
-            <TableRow key={item.id}>
+          students.data.map((student, index) => (
+            <TableRow key={student.id}>
               <TableCell>{students.from + index}</TableCell>
-              <TableCell className="font-semibold">{item.nis}</TableCell>
-              <TableCell className="font-semibold">{item.name}</TableCell>
-              <TableCell>{item.address}</TableCell>
-              <TableCell>{item.phone}</TableCell>
+              <TableCell className="font-semibold">{student.nis}</TableCell>
+              <TableCell className="font-semibold">{student.name}</TableCell>
+              <TableCell>{student.address}</TableCell>
+              <TableCell>{student.phone}</TableCell>
               <TableCell className="text-right">
                 <div className="flex justify-end gap-1">
-                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(item)} title="Edit">
+                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(student)} title="Edit">
                     <Pencil className="h-4 w-4" />
                   </Button>
                   <Button variant="ghost" size="icon" className="h-8 w-8" title="Show" asChild>
-                    <Link href={route('school-classes.show', item.uuid)}>
+                    <Link href={route('students.show', student.uuid)}>
                       <Eye className="h-4 w-4" />
                     </Link>
                   </Button>
@@ -79,7 +79,7 @@ const ListStudent = ({ students, sort, direction, onChange, handleDelete, handle
                     variant="ghost"
                     size="icon"
                     className="text-destructive hover:text-destructive h-8 w-8"
-                    onClick={() => handleDelete(item)}
+                    onClick={() => handleDelete(student)}
                     title="Hapus"
                   >
                     <Trash2 className="h-4 w-4" />

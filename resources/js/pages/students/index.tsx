@@ -10,6 +10,7 @@ import { Student } from '@/types/student.type';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { CirclePlus } from 'lucide-react';
 import { useState } from 'react';
+import StudentDelete from './student-delete';
 
 const breadcrumbs: BreadcrumbItem[] = [
   {
@@ -63,7 +64,7 @@ const Index = ({ students, filters }: Props) => {
   const handleDelete = () => {
     if (!selectedStudent || processing) return;
 
-    destroy(route('students.destroy', selectedStudent.id), {
+    destroy(route('students.destroy', selectedStudent.uuid), {
       preserveScroll: true,
       onSuccess: () => {
         setOpenDel(false);
@@ -113,6 +114,8 @@ const Index = ({ students, filters }: Props) => {
           <PaginationTable links={students.links} />
         </div>
       </div>
+
+      <StudentDelete open={openDel} onOpenChange={setOpenDel} handleDelete={handleDelete} student={selectedStudent} isDeleting={processing} />
     </AppLayout>
   );
 };

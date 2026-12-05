@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Attendance;
-use App\Models\SchoolClass;
+use App\Models\Student;
 use Illuminate\Http\Request;
 
 class AttendanceController extends Controller
@@ -14,18 +14,18 @@ class AttendanceController extends Controller
             'uuid' => [
                 'required',
                 'uuid',
-                'exists:school_classes,uuid',
+                'exists:students,uuid',
             ],
         ]);
 
-        $schoolClass = SchoolClass::where(
+        $student = Student::where(
             'uuid',
             $validated['uuid']
         )->firstOrFail();
 
         $attendance = Attendance::firstOrCreate(
             [
-                'school_class_id' => $schoolClass->id,
+                'student_id' => $student->id,
                 'date' => now()->toDateString(),
             ],
             [
@@ -45,7 +45,7 @@ class AttendanceController extends Controller
             'success' => true,
             'message' => 'Absensi berhasil dicatat.',
             'data' => [
-                'student' => $schoolClass->name,
+                'student' => $student->name,
                 'time' => $attendance->time,
                 'status' => $attendance->status,
             ],

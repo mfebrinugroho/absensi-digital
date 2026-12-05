@@ -6,6 +6,7 @@ use App\Http\Requests\StudentRequest;
 use App\Models\Student;
 use App\Services\SchoolClassService;
 use App\Services\StudentService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -70,7 +71,9 @@ class StudentController extends Controller
      */
     public function show(Student $student)
     {
-        //
+        return Inertia::render('students/show', [
+            'student' => $student,
+        ]);
     }
 
     /**
@@ -92,8 +95,16 @@ class StudentController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Student $student)
+    public function destroy(Student $student): RedirectResponse
     {
-        //
+        if (! $this->studentService->delete($student)) {
+            return redirect()
+                ->route('students.index')
+                ->with('error', 'Siswa tidak dapat dihapus karena masih memiliki catatan kehadiran.');
+        }
+
+        return redirect()
+            ->route('students.index')
+            ->with('success', 'Siswa berhasil dihapus.');
     }
 }

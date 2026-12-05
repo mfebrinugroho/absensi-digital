@@ -71,7 +71,7 @@ const Index = ({ schoolClasses, statistics, filters }: Props) => {
   const handleDelete = () => {
     if (!selectedSchoolClass || processing) return;
 
-    destroy(route('school-classes.destroy', selectedSchoolClass.id), {
+    destroy(route('school-classes.destroy', selectedSchoolClass.uuid), {
       preserveScroll: true,
       onSuccess: () => {
         setOpenDel(false);
