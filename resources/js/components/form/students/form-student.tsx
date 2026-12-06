@@ -21,7 +21,7 @@ interface Props {
 
 const FormStudent = ({ form, onSubmit, schoolClasses }: Props) => {
   const [openDate, setOpenDate] = useState(false);
-  const [date, setDate] = useState<Date | undefined>(undefined);
+  const [date, setDate] = useState<Date | undefined>(form.data.birth_date ? new Date(form.data.birth_date) : undefined);
 
   return (
     <form onSubmit={onSubmit} className="mt-6 w-full space-y-6">
@@ -103,11 +103,7 @@ const FormStudent = ({ form, onSubmit, schoolClasses }: Props) => {
             <FieldLabel htmlFor="birth_date">Tanggal Lahir</FieldLabel>
             <Popover open={openDate} onOpenChange={setOpenDate}>
               <PopoverTrigger asChild>
-                <Button
-                  variant="outline"
-                  id="birth_date"
-                  className="text-muted-foreground h-8 w-full justify-between rounded-lg text-left font-normal"
-                >
+                <Button variant="outline" id="birth_date" className="h-8 w-full justify-between rounded-lg text-left font-normal">
                   {date ? format(date, 'dd MMMM yyyy', { locale: id }) : 'Pilih tanggal lahir'}
                   <CalendarIcon />
                 </Button>

@@ -3,7 +3,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { ResponsePagination } from '@/types';
 import { Student } from '@/types/student.type';
 import { Link } from '@inertiajs/react';
-import { ChevronDown, ChevronsUpDown, ChevronUp, Eye, Pencil, Trash2 } from 'lucide-react';
+import { Camera, ChevronDown, ChevronsUpDown, ChevronUp, Pencil, QrCode, Trash2 } from 'lucide-react';
 
 interface Props {
   students: ResponsePagination<Student>;
@@ -67,12 +67,19 @@ const ListStudent = ({ students, sort, direction, onChange, handleDelete, handle
               <TableCell>{student.phone}</TableCell>
               <TableCell className="text-right">
                 <div className="flex justify-end gap-1">
-                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(student)} title="Edit">
-                    <Pencil className="h-4 w-4" />
+                  <Button variant="ghost" size="icon" className="h-8 w-8" title="Edit" asChild>
+                    <Link href={route('students.edit', student.uuid)}>
+                      <Pencil className="h-4 w-4" />
+                    </Link>
                   </Button>
-                  <Button variant="ghost" size="icon" className="h-8 w-8" title="Show" asChild>
+                  <Button variant="ghost" size="icon" className="h-8 w-8" title="Camera" asChild>
+                    <Link href="#">
+                      <Camera className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                  <Button variant="ghost" size="icon" className="h-8 w-8" title="Barcode" asChild>
                     <Link href={route('students.show', student.uuid)}>
-                      <Eye className="h-4 w-4" />
+                      <QrCode className="h-4 w-4" />
                     </Link>
                   </Button>
                   <Button

@@ -2,7 +2,7 @@ import z from 'zod';
 
 export const studentsSchema = z.object({
   nis: z.string().min(1, 'NIS harus diisi').max(20, 'NIS maksimal 20 karakter'),
-  nisn: z.string().max(20, 'NISN maksimal 20 karakter'),
+  nisn: z.string().max(20, 'NISN maksimal 20 karakter').nullable(),
   name: z.string().min(1, 'Nama harus diisi').max(100, 'Nama maksimal 100 karakter'),
   gender: z.string().min(1, 'Jenis kelamin harus dipilih'),
   birth_place: z.string().min(1, 'Tempat lahir wajib diisi').max(100, 'Tempat lahir maksimal 100 karakter'),

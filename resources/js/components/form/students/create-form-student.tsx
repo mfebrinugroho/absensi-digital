@@ -4,7 +4,11 @@ import { useForm } from '@inertiajs/react';
 import { FormEvent } from 'react';
 import FormStudent from './form-student';
 
-const CreateFormStudent = ({ schoolClasses }: { schoolClasses: SchoolClassSelect[] }) => {
+interface Props {
+  schoolClasses: SchoolClassSelect[];
+}
+
+const CreateFormStudent = ({ schoolClasses }: Props) => {
   const form = useForm<StudentsForm>({
     nis: '',
     nisn: '',
@@ -28,11 +32,11 @@ const CreateFormStudent = ({ schoolClasses }: { schoolClasses: SchoolClassSelect
     if (!result.success) {
       form.clearErrors();
 
-      const errors = result.error.flatten().fieldErrors;
+      result.error.issues.forEach((issue) => {
+        const field = issue.path[0];
 
-      Object.entries(errors).forEach(([field, messages]) => {
-        if (messages?.length) {
-          form.setError(field as keyof StudentsForm, messages[0]);
+        if (field) {
+          form.setError(field as keyof StudentsForm, issue.message);
         }
       });
 

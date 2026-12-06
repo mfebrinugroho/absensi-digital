@@ -66,7 +66,7 @@ class SchoolClassService
             return false;
         }
 
-        return (bool) $schoolClass->delete();
+        return $schoolClass->delete();
     }
 
     public function getAll(): Collection

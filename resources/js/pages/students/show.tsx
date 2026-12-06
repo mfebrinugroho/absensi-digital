@@ -4,26 +4,26 @@ import { BreadcrumbItem } from '@/types';
 import { Student } from '@/types/student.type';
 import { Head } from '@inertiajs/react';
 
+const breadcrumbs: BreadcrumbItem[] = [
+  {
+    title: 'Home',
+    href: '/dashboard',
+  },
+  {
+    title: 'Kelola Siswa',
+    href: '/students',
+  },
+  {
+    title: 'Detail Siswa',
+    href: `/students/{uuid}/show`,
+  },
+];
+
 interface Props {
   student: Student;
 }
 
 const Show = ({ student }: Props) => {
-  const breadcrumbs: BreadcrumbItem[] = [
-    {
-      title: 'Home',
-      href: '/dashboard',
-    },
-    {
-      title: 'Kelola Siswa',
-      href: '/students',
-    },
-    {
-      title: 'Detail Siswa',
-      href: `/students/${student.id}`,
-    },
-  ];
-
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
       <Head title="Detail Siswa" />

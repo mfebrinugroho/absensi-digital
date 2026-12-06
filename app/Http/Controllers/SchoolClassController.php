@@ -80,11 +80,4 @@ class SchoolClassController extends Controller
             ->route('school-classes.index')
             ->with('success', 'Kelas berhasil dihapus.');
     }
-
-    public function show(SchoolClass $schoolClass)
-    {
-        return Inertia::render('school-classes/show', [
-            'schoolClass' => $schoolClass,
-        ]);
-    }
 }
