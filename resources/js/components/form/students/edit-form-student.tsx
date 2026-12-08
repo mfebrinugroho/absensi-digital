@@ -45,7 +45,7 @@ const EditFormStudent = ({ student, schoolClasses }: Props) => {
       return;
     }
 
-    form.put(route('students.update', student.uuid));
+    form.patch(route('students.update', student.uuid));
   };
 
   return <FormStudent schoolClasses={schoolClasses} form={form} onSubmit={handleSubmit} />;

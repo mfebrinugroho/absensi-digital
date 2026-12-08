@@ -42,19 +42,8 @@ const Index = ({ students, filters }: Props) => {
   });
 
   const { delete: destroy, processing } = useForm();
-  const [openCreate, setOpenCreate] = useState(false);
-  const [openEdit, setOpenEdit] = useState(false);
   const [openDel, setOpenDel] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
-
-  const handleOpenCreate = () => {
-    setOpenCreate(true);
-  };
-
-  const handleOpenEdit = (student: Student) => {
-    setSelectedStudent(student);
-    setOpenEdit(true);
-  };
 
   const handleOpenDelete = (student: Student) => {
     setSelectedStudent(student);
@@ -99,14 +88,7 @@ const Index = ({ students, filters }: Props) => {
         </div>
 
         <div className="overflow-hidden rounded-xl border shadow-md dark:border-white/20 dark:shadow-black/80">
-          <ListStudent
-            students={students}
-            sort={filters.sort}
-            direction={filters.direction}
-            onChange={handleSort}
-            handleDelete={handleOpenDelete}
-            handleEdit={handleOpenEdit}
-          />
+          <ListStudent students={students} sort={filters.sort} direction={filters.direction} onChange={handleSort} handleDelete={handleOpenDelete} />
         </div>
 
         <div className="flex items-center justify-between gap-2">

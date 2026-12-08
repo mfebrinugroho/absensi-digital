@@ -3,7 +3,7 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { LayoutGrid, School, Users } from 'lucide-react';
+import { Badge, LayoutGrid, School, Users } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const dashboardNavItems: NavItem[] = [
@@ -15,6 +15,11 @@ const dashboardNavItems: NavItem[] = [
 ];
 
 const mainNavItems: NavItem[] = [
+  {
+    title: 'Kelola Jurusan',
+    url: '/majors',
+    icon: Badge,
+  },
   {
     title: 'Kelola Kelas',
     url: '/school-classes',

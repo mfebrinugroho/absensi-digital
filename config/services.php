@@ -34,5 +34,12 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    'face_recognition' => [
+        'url' => env(
+            'FACE_RECOGNITION_URL',
+            'http://127.0.0.1:8000'
+        ),
+        'threshold' => env('FACE_RECOGNITION_THRESHOLD', 0.7),
+    ],
 
 ];

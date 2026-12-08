@@ -11,10 +11,9 @@ interface Props {
   direction?: string;
   onChange: (value: string) => void;
   handleDelete: (student: Student) => void;
-  handleEdit: (student: Student) => void;
 }
 
-const ListStudent = ({ students, sort, direction, onChange, handleDelete, handleEdit }: Props) => {
+const ListStudent = ({ students, sort, direction, onChange, handleDelete }: Props) => {
   const headerColumns = [
     { key: 'number', label: '#', sortable: false, className: 'w-16' },
     { key: 'nis', label: 'NIS', sortable: true },
@@ -73,7 +72,7 @@ const ListStudent = ({ students, sort, direction, onChange, handleDelete, handle
                     </Link>
                   </Button>
                   <Button variant="ghost" size="icon" className="h-8 w-8" title="Camera" asChild>
-                    <Link href="#">
+                    <Link href={route('students.face-registration', student.uuid)}>
                       <Camera className="h-4 w-4" />
                     </Link>
                   </Button>

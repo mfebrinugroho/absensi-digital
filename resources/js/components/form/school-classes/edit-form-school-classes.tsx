@@ -35,7 +35,7 @@ const EditFormSchoolClasses = ({ onSuccess, schoolClass }: Props) => {
       return;
     }
 
-    form.put(route('school-classes.update', schoolClass?.id), {
+    form.put(route('school-classes.update', schoolClass?.uuid), {
       onSuccess,
     });
   };

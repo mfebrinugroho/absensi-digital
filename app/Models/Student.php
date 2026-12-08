@@ -14,19 +14,12 @@ class Student extends Model
     protected $fillable = [
         'uuid',
         'nis',
-        'nisn',
         'name',
         'gender',
-        'birth_place',
-        'birth_date',
-        'address',
-        'phone',
-        'email',
         'school_class_id',
-        'parent_name',
-        'parent_phone',
         'photo',
         'status',
+        'face_embedding'
     ];
 
     protected static function booted(): void
@@ -45,6 +38,7 @@ class Student extends Model
     {
         return [
             'birth_date' => 'date',
+            'face_embedding' => 'encrypted:array',
         ];
     }
 

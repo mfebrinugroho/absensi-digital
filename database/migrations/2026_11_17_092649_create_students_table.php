@@ -15,23 +15,12 @@ return new class extends Migration
             $table->id();
             $table->uuid('uuid')->unique();
             $table->string('nis', 20)->unique();
-            $table->string('nisn', 20)->nullable()->unique();
             $table->string('name', 100);
             $table->enum('gender', ['male', 'female']);
-            $table->string('birth_place', 100);
-            $table->date('birth_date');
-            $table->text('address')->nullable();
-            $table->string('phone', 20)->nullable();
-            $table->string('email')->nullable();
             $table->foreignId('school_class_id')->nullable()->constrained()->restrictOnDelete();
-            $table->string('parent_name', 100);
-            $table->string('parent_phone', 20);
             $table->string('photo')->nullable();
-            $table->enum('status', [
-                'active',
-                'inactive',
-                'graduated'
-            ])->default('active');
+            $table->enum('status', ['active', 'inactive', 'graduated'])->default('active');
+            $table->text('face_embedding')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

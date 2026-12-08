@@ -8,10 +8,20 @@ class Attendance extends Model
 {
     protected $fillable = [
         'student_id',
-        'date',
+        'attendance_date',
         'time',
         'status',
+        'similarity'
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'attendance_date' => 'date',
+            'time' => 'datetime',
+            'similarity' => 'float',
+        ];
+    }
 
     public function student()
     {

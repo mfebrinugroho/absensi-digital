@@ -16,8 +16,7 @@ return new class extends Migration
             $table->uuid('uuid')->unique();
             $table->string('name', 50);
             $table->string('grade', 20);
-            $table->string('major', 100)->nullable();
-            $table->string('room', 50)->nullable();
+            $table->foreignId('major_id')->constrained()->restrictOnDelete();
             $table->timestamps();
         });
     }
