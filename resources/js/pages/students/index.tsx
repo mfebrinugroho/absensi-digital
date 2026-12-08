@@ -65,7 +65,7 @@ const Index = ({ students, filters }: Props) => {
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
       <Head title="Kelola Siswa" />
-      <div className="w-full space-y-4 p-4">
+      <div className="w-full space-y-4 p-8">
         <div className="flex items-center justify-between gap-2">
           <div className="flex flex-col gap-1">
             <h1 className="text-2xl font-bold tracking-tight">Kelola Siswa</h1>
