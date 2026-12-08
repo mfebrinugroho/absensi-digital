@@ -1,4 +1,5 @@
 import SearchInput from '@/components/input/search-input';
+import ModalDelete from '@/components/modal/modal-delete';
 import PaginationTable from '@/components/table/pagination-table';
 import PerPage from '@/components/table/per-page';
 import ListStudent from '@/components/table/student/list-student';
@@ -10,7 +11,6 @@ import { Student } from '@/types/student.type';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { CirclePlus } from 'lucide-react';
 import { useState } from 'react';
-import StudentDelete from './student-delete';
 
 const breadcrumbs: BreadcrumbItem[] = [
   {
@@ -97,7 +97,10 @@ const Index = ({ students, filters }: Props) => {
         </div>
       </div>
 
-      <StudentDelete open={openDel} onOpenChange={setOpenDel} handleDelete={handleDelete} student={selectedStudent} isDeleting={processing} />
+      <ModalDelete open={openDel} onOpenChange={setOpenDel} handleDelete={handleDelete} isDeleting={processing} title="Hapus Siswa?">
+        Apakah anda yakin ingin menghapus siswa <span className="font-semibold">{selectedStudent?.name}</span>? Siswa yang sudah dihapus tidak dapat
+        dikembalikan.
+      </ModalDelete>
     </AppLayout>
   );
 };

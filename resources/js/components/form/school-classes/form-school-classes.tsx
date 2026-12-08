@@ -37,14 +37,14 @@ const FormSchoolClasses = ({ form, onSubmit, majors }: Props) => {
             type="text"
             placeholder="Tingkatan Kelas"
             value={form.data.grade}
-            onChange={(e) => form.setData('grade', Number(e.target.value))}
+            onChange={(e) => form.setData('grade', e.target.value)}
             aria-invalid={!!form.errors.grade}
           />
           {form.errors.grade && <FieldError errors={[{ message: form.errors.grade }]} />}
         </Field>
         <Field className="gap-2" data-invalid={!!form.errors.major_id}>
           <FieldLabel htmlFor="major_id">Jurusan</FieldLabel>
-          <Select value={form.data.major_id.toString()} onValueChange={(value) => form.setData('major_id', Number(value))}>
+          <Select value={form.data.major_id} onValueChange={(value) => form.setData('major_id', value)}>
             <SelectTrigger aria-invalid={!!form.errors.major_id}>
               <SelectValue placeholder="Pilih jurusan" />
             </SelectTrigger>

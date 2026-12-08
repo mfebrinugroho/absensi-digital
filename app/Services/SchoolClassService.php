@@ -73,7 +73,8 @@ class SchoolClassService
 
     public function getAll(): Collection
     {
-        return SchoolClass::select('id', 'name', 'major')
+        return SchoolClass::select('id', 'name', 'major_id')
+            ->with('major:id,name')
             ->orderBy('name', 'asc')
             ->get();
     }

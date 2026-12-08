@@ -29,20 +29,23 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('majors', MajorController::class);
     Route::resource('school-classes', SchoolClassController::class);
     Route::resource('students', StudentController::class);
+
     Route::get('/students/{student}/face-registration', [StudentController::class, 'faceRegistration'])->name('students.face-registration');
     Route::post('/students/{student}/face-registration', [StudentController::class, 'storeFaceRegistration'])->name('students.face-registration');
+
+    Route::get('/attendances', [AttendanceController::class, 'index'])->name('attendances.index');
 });
 
 Route::post('/students/test-recognition', [StudentController::class, 'testRecognition'])->name('students.test-recognition');
 
 Route::post('/attendance/face', [StudentController::class, 'attendance'])->name('attendance.face');
+
 Route::get('/attendances/scanner', function () {
     return Inertia::render('attendances/scanner');
 })->name('attendances.scanner');
-Route::post('/attendances/scan', [
-    AttendanceController::class,
-    'scan',
-])->name('attendances.scan');
+
+Route::post('/attendances/scan', [AttendanceController::class, 'scan',])->name('attendances.scan');
+
 Route::get('/attendance/face', function () {
     return Inertia::render('attendances/face-attendance');
 })->name('attendance.page');

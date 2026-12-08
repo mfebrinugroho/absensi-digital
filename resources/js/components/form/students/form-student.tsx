@@ -1,17 +1,11 @@
 import { Button } from '@/components/ui/button';
-import { Calendar } from '@/components/ui/calendar';
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { StudentsForm } from '@/schemas/students.schema';
 import { SchoolClassSelect } from '@/types/school-class.type';
 import { Link, useForm } from '@inertiajs/react';
-import { format } from 'date-fns/format';
-import { id } from 'date-fns/locale/id';
-import { Calendar as CalendarIcon } from 'lucide-react';
-import { useState } from 'react';
 
 interface Props {
   form: ReturnType<typeof useForm<StudentsForm>>;
@@ -20,9 +14,6 @@ interface Props {
 }
 
 const FormStudent = ({ form, onSubmit, schoolClasses }: Props) => {
-  const [openDate, setOpenDate] = useState(false);
-  const [date, setDate] = useState<Date | undefined>(form.data.birth_date ? new Date(form.data.birth_date) : undefined);
-
   return (
     <form onSubmit={onSubmit} className="mt-6 w-full space-y-6">
       <FieldGroup>
@@ -48,7 +39,7 @@ const FormStudent = ({ form, onSubmit, schoolClasses }: Props) => {
               <SelectContent>
                 {schoolClasses.map((schoolClass) => (
                   <SelectItem key={schoolClass.id} value={schoolClass.id.toString()}>
-                    {schoolClass.name}
+                    {schoolClass.name} | {schoolClass.major?.name}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -87,89 +78,6 @@ const FormStudent = ({ form, onSubmit, schoolClasses }: Props) => {
         </div>
 
         <div className="grid grid-cols-2 gap-4">
-          <Field className="gap-2" data-invalid={!!form.errors.birth_place}>
-            <FieldLabel htmlFor="birth_place">Tempat Lahir</FieldLabel>
-            <Input
-              id="birth_place"
-              type="text"
-              placeholder="Tempat Lahir"
-              value={form.data.birth_place}
-              onChange={(e) => form.setData('birth_place', e.target.value)}
-              aria-invalid={!!form.errors.birth_place}
-            />
-            {form.errors.birth_place && <FieldError errors={[{ message: form.errors.birth_place }]} />}
-          </Field>
-          <Field className="gap-2" data-invalid={!!form.errors.birth_date}>
-            <FieldLabel htmlFor="birth_date">Tanggal Lahir</FieldLabel>
-            <Popover open={openDate} onOpenChange={setOpenDate}>
-              <PopoverTrigger asChild>
-                <Button variant="outline" id="birth_date" className="h-8 w-full justify-between rounded-lg text-left font-normal">
-                  {date ? format(date, 'dd MMMM yyyy', { locale: id }) : 'Pilih tanggal lahir'}
-                  <CalendarIcon />
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto overflow-hidden p-0" align="start">
-                <Calendar
-                  mode="single"
-                  selected={date}
-                  defaultMonth={date}
-                  captionLayout="dropdown"
-                  disabled={{ after: new Date() }}
-                  onSelect={(selectedDate) => {
-                    setDate(selectedDate);
-
-                    form.setData('birth_date', selectedDate ? format(selectedDate, 'yyyy-MM-dd') : '');
-
-                    setOpenDate(false);
-                  }}
-                />
-              </PopoverContent>
-            </Popover>
-            {form.errors.birth_date && <FieldError errors={[{ message: form.errors.birth_date }]} />}
-          </Field>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4">
-          <Field className="gap-2" data-invalid={!!form.errors.address}>
-            <FieldLabel htmlFor="address">Alamat</FieldLabel>
-            <Input
-              id="address"
-              type="text"
-              placeholder="Alamat"
-              value={form.data.address}
-              onChange={(e) => form.setData('address', e.target.value)}
-              aria-invalid={!!form.errors.address}
-            />
-            {form.errors.address && <FieldError errors={[{ message: form.errors.address }]} />}
-          </Field>
-          <Field className="gap-2" data-invalid={!!form.errors.phone}>
-            <FieldLabel htmlFor="phone">Nomor HP</FieldLabel>
-            <Input
-              id="phone"
-              type="text"
-              placeholder="Nomor HP"
-              value={form.data.phone}
-              onChange={(e) => form.setData('phone', e.target.value)}
-              aria-invalid={!!form.errors.phone}
-            />
-            {form.errors.phone && <FieldError errors={[{ message: form.errors.phone }]} />}
-          </Field>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4">
-          <Field className="gap-2" data-invalid={!!form.errors.email}>
-            <FieldLabel htmlFor="email">Email</FieldLabel>
-            <Input
-              id="email"
-              type="text"
-              placeholder="Email"
-              value={form.data.email}
-              onChange={(e) => form.setData('email', e.target.value)}
-              aria-invalid={!!form.errors.email}
-            />
-            {form.errors.email && <FieldError errors={[{ message: form.errors.email }]} />}
-          </Field>
-
           <Field className="gap-2" data-invalid={!!form.errors.status}>
             <FieldLabel htmlFor="status">Status</FieldLabel>
             <Select value={form.data.status} onValueChange={(value) => form.setData('status', value)}>
@@ -183,33 +91,6 @@ const FormStudent = ({ form, onSubmit, schoolClasses }: Props) => {
               </SelectContent>
             </Select>
             {form.errors.status && <FieldError errors={[{ message: form.errors.status }]} />}
-          </Field>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4">
-          <Field className="gap-2" data-invalid={!!form.errors.parent_name}>
-            <FieldLabel htmlFor="parent_name">Nama Orang Tua</FieldLabel>
-            <Input
-              id="parent_name"
-              type="text"
-              placeholder="Nama Orang Tua"
-              value={form.data.parent_name}
-              onChange={(e) => form.setData('parent_name', e.target.value)}
-              aria-invalid={!!form.errors.parent_name}
-            />
-            {form.errors.parent_name && <FieldError errors={[{ message: form.errors.parent_name }]} />}
-          </Field>
-          <Field className="gap-2" data-invalid={!!form.errors.parent_phone}>
-            <FieldLabel htmlFor="parent_phone">Nomor HP Orang Tua</FieldLabel>
-            <Input
-              id="parent_phone"
-              type="text"
-              placeholder="Nomor HP Orang Tua"
-              value={form.data.parent_phone}
-              onChange={(e) => form.setData('parent_phone', e.target.value)}
-              aria-invalid={!!form.errors.parent_phone}
-            />
-            {form.errors.parent_phone && <FieldError errors={[{ message: form.errors.parent_phone }]} />}
           </Field>
         </div>
       </FieldGroup>

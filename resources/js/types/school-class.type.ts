@@ -14,5 +14,6 @@ export interface SchoolClass {
 export interface SchoolClassSelect {
   id: number;
   name: string;
-  major: string;
+  major_id: number;
+  major: Major;
 }

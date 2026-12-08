@@ -18,10 +18,16 @@ const ListStudent = ({ students, sort, direction, onChange, handleDelete }: Prop
     { key: 'number', label: '#', sortable: false, className: 'w-16' },
     { key: 'nis', label: 'NIS', sortable: true },
     { key: 'name', label: 'Nama Siswa', sortable: true },
-    { key: 'address', label: 'Alamat', sortable: true },
-    { key: 'phone', label: 'Telepon', sortable: true },
+    { key: 'gender', label: 'Jenis Kelamin', sortable: true },
+    { key: 'school_class', label: 'Kelas', sortable: false },
+    { key: 'status', label: 'Status', sortavle: true },
     { key: 'action', label: 'Aksi', sortable: false, className: 'w-32 text-right' },
   ];
+
+  const genderLabels: Record<string, string> = {
+    male: 'Laki-laki',
+    female: 'Perempuan',
+  };
 
   return (
     <Table>
@@ -59,11 +65,12 @@ const ListStudent = ({ students, sort, direction, onChange, handleDelete }: Prop
         ) : (
           students.data.map((student, index) => (
             <TableRow key={student.id}>
-              <TableCell>{students.from + index}</TableCell>
-              <TableCell className="font-semibold">{student.nis}</TableCell>
-              <TableCell className="font-semibold">{student.name}</TableCell>
-              <TableCell>{student.address}</TableCell>
-              <TableCell>{student.phone}</TableCell>
+              <TableCell className="font-semibold">{students.from + index}</TableCell>
+              <TableCell>{student.nis}</TableCell>
+              <TableCell>{student.name}</TableCell>
+              <TableCell>{genderLabels[student.gender] ?? student.gender}</TableCell>
+              <TableCell>{student.school_class.name}</TableCell>
+              <TableCell>{student.status}</TableCell>
               <TableCell className="text-right">
                 <div className="flex justify-end gap-1">
                   <Button variant="ghost" size="icon" className="h-8 w-8" title="Edit" asChild>

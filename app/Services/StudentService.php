@@ -17,15 +17,20 @@ class StudentService
         $sortableColumns = [
             'nis',
             'name',
+            'gender',
+            'school_class',
+            'status',
             'updated_at',
         ];
 
         $query = Student::query()
+            ->with('schoolClass:id,name')
             ->when($search, function ($query, $search) {
                 $query->where(function ($query) use ($search) {
-                    $query->where('nis', 'like', "%{$search}%")
-                        ->orWhere('name', 'like', "%{$search}%")
-                        ->orWhere('address', 'like', "%{$search}%");
+                    $query->whereLike('nis', "%{$search}%")
+                        ->orWhereLike('name', "%{$search}%")
+                        ->orWhereLike('gender', "%{$search}%")
+                        ->orWhereLike('status', "%{$search}%");
                 });
             });
 

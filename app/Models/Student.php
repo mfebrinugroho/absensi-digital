@@ -37,7 +37,6 @@ class Student extends Model
     protected function casts(): array
     {
         return [
-            'birth_date' => 'date',
             'face_embedding' => 'encrypted:array',
         ];
     }

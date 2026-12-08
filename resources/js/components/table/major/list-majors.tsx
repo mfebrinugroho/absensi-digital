@@ -20,6 +20,7 @@ const ListMajors = ({ majors, sort, direction, onChange, handleDelete, handleEdi
     { key: 'name', label: 'Nama Siswa', sortable: true },
     { key: 'action', label: 'Aksi', sortable: false, className: 'w-32 text-right' },
   ];
+
   return (
     <Table>
       <TableHeader className="bg-muted">

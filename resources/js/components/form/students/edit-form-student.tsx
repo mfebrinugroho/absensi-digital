@@ -13,17 +13,9 @@ interface Props {
 const EditFormStudent = ({ student, schoolClasses }: Props) => {
   const form = useForm<StudentsForm>({
     nis: student.nis,
-    nisn: student.nisn,
     name: student.name,
     gender: student.gender,
-    birth_place: student.birth_place,
-    birth_date: student.birth_date,
-    address: student.address,
-    phone: student.phone,
-    email: student.email,
-    school_class_id: student.school_class_id.toString(),
-    parent_name: student.parent_name,
-    parent_phone: student.parent_phone,
+    school_class_id: String(student.school_class_id),
     status: student.status,
   });
 

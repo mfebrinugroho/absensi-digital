@@ -20,8 +20,7 @@ use Throwable;
 class StudentController extends Controller
 {
     public function __construct(
-        private readonly StudentService $studentService,
-        private readonly SchoolClassService $schoolClassService
+        private readonly StudentService $studentService
     ) {}
 
     public function index(Request $request): Response
@@ -51,10 +50,10 @@ class StudentController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(): Response
+    public function create(SchoolClassService $schoolClassService): Response
     {
         return Inertia::render('students/create', [
-            'schoolClasses' => $this->schoolClassService->getAll(),
+            'schoolClasses' => $schoolClassService->getAll(),
         ]);
     }
 
@@ -85,11 +84,11 @@ class StudentController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Student $student)
+    public function edit(Student $student, SchoolClassService $schoolClassService)
     {
         return Inertia::render('students/edit', [
             'student' => $student,
-            'schoolClasses' => $this->schoolClassService->getAll(),
+            'schoolClasses' => $schoolClassService->getAll(),
         ]);
     }
 

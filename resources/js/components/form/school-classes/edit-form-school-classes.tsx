@@ -14,8 +14,8 @@ interface Props {
 const EditFormSchoolClasses = ({ onSuccess, schoolClass, majors }: Props) => {
   const form = useForm<SchoolClassesForm>({
     name: schoolClass.name,
-    grade: schoolClass.grade,
-    major_id: schoolClass.major_id,
+    grade: String(schoolClass.grade),
+    major_id: String(schoolClass.major_id),
   });
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {

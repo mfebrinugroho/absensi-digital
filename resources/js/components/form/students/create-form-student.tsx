@@ -11,17 +11,9 @@ interface Props {
 const CreateFormStudent = ({ schoolClasses }: Props) => {
   const form = useForm<StudentsForm>({
     nis: '',
-    nisn: '',
     name: '',
     gender: '',
-    birth_place: '',
-    birth_date: '',
-    address: '',
-    phone: '',
-    email: '',
     school_class_id: '',
-    parent_name: '',
-    parent_phone: '',
     status: '',
   });
 
