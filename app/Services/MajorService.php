@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Major;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 
 class MajorService
 {
@@ -62,5 +63,12 @@ class MajorService
     }
 
     return $major->delete();
+  }
+
+  public function getAll(): Collection
+  {
+    return Major::select('id', 'code', 'name')
+      ->orderBy('name', 'asc')
+      ->get();
   }
 }

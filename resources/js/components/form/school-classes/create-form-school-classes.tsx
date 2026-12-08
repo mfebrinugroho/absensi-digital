@@ -1,18 +1,19 @@
 import { SchoolClassesForm, schoolClassesSchema } from '@/schemas/school-classes.schema';
+import { Major } from '@/types/major.type';
 import { useForm } from '@inertiajs/react';
 import { FormEvent } from 'react';
 import FormSchoolClasses from './form-school-classes';
 
 interface Props {
   onSuccess: () => void;
+  majors: Major[];
 }
 
-const CreateFormSchoolClasses = ({ onSuccess }: Props) => {
+const CreateFormSchoolClasses = ({ onSuccess, majors }: Props) => {
   const form = useForm<SchoolClassesForm>({
     name: '',
     grade: '',
-    major: '',
-    room: '',
+    major_id: '',
   });
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -22,11 +23,11 @@ const CreateFormSchoolClasses = ({ onSuccess }: Props) => {
     if (!result.success) {
       form.clearErrors();
 
-      const errors = result.error.flatten().fieldErrors;
+      result.error.issues.forEach((issue) => {
+        const field = issue.path[0];
 
-      Object.entries(errors).forEach(([field, messages]) => {
-        if (messages?.length) {
-          form.setError(field as keyof SchoolClassesForm, messages[0]);
+        if (field) {
+          form.setError(field as keyof SchoolClassesForm, issue.message);
         }
       });
 
@@ -38,7 +39,7 @@ const CreateFormSchoolClasses = ({ onSuccess }: Props) => {
     });
   };
 
-  return <FormSchoolClasses form={form} onSubmit={handleSubmit} />;
+  return <FormSchoolClasses form={form} onSubmit={handleSubmit} majors={majors} />;
 };
 
 export default CreateFormSchoolClasses;

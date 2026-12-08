@@ -1,9 +1,9 @@
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ResponsePagination } from '@/types';
 import { SchoolClass } from '@/types/school-class.type';
-import { Link } from '@inertiajs/react';
-import { Badge, ChevronDown, ChevronsUpDown, ChevronUp, Eye, Pencil, Trash2 } from 'lucide-react';
+import { ChevronDown, ChevronsUpDown, ChevronUp, Pencil, Trash2 } from 'lucide-react';
 
 interface Props {
   schoolClasses: ResponsePagination<SchoolClass>;
@@ -19,8 +19,7 @@ const ListSchoolClass = ({ schoolClasses, sort, direction, onChange, handleDelet
     { key: 'number', label: '#', sortable: false, className: 'w-16' },
     { key: 'name', label: 'Nama Kelas', sortable: true },
     { key: 'grade', label: 'Tingkatan', sortable: true },
-    { key: 'major', label: 'Jurusan', sortable: true },
-    { key: 'room', label: 'Ruangan', sortable: true },
+    { key: 'major', label: 'Jurusan', sortable: false },
     { key: 'action', label: 'Aksi', sortable: false, className: 'w-32 text-right' },
   ];
 
@@ -58,30 +57,24 @@ const ListSchoolClass = ({ schoolClasses, sort, direction, onChange, handleDelet
             </TableCell>
           </TableRow>
         ) : (
-          schoolClasses.data.map((item, index) => (
-            <TableRow key={item.id}>
+          schoolClasses.data.map((schoolClass, index) => (
+            <TableRow key={schoolClass.id}>
               <TableCell>{schoolClasses.from + index}</TableCell>
-              <TableCell className="font-semibold">{item.name}</TableCell>
+              <TableCell className="font-semibold">{schoolClass.name}</TableCell>
               <TableCell>
-                <Badge>{item.grade}</Badge>
+                <Badge className="bg-emerald-500 text-white">{schoolClass.grade}</Badge>
               </TableCell>
-              <TableCell>{item.major}</TableCell>
-              <TableCell>{item.room}</TableCell>
+              <TableCell>{schoolClass.major.name}</TableCell>
               <TableCell className="text-right">
                 <div className="flex justify-end gap-1">
-                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(item)} title="Edit">
+                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(schoolClass)} title="Edit">
                     <Pencil className="h-4 w-4" />
-                  </Button>
-                  <Button variant="ghost" size="icon" className="h-8 w-8" title="Show" asChild>
-                    <Link href={route('school-classes.show', item.uuid)}>
-                      <Eye className="h-4 w-4" />
-                    </Link>
                   </Button>
                   <Button
                     variant="ghost"
                     size="icon"
                     className="text-destructive hover:text-destructive h-8 w-8"
-                    onClick={() => handleDelete(item)}
+                    onClick={() => handleDelete(schoolClass)}
                     title="Hapus"
                   >
                     <Trash2 className="h-4 w-4" />

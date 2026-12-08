@@ -1,4 +1,5 @@
 import { SchoolClassesForm, schoolClassesSchema } from '@/schemas/school-classes.schema';
+import { Major } from '@/types/major.type';
 import { SchoolClass } from '@/types/school-class.type';
 import { useForm } from '@inertiajs/react';
 import { FormEvent } from 'react';
@@ -6,15 +7,15 @@ import FormSchoolClasses from './form-school-classes';
 
 interface Props {
   onSuccess: () => void;
-  schoolClass: SchoolClass | null;
+  schoolClass: SchoolClass;
+  majors: Major[];
 }
 
-const EditFormSchoolClasses = ({ onSuccess, schoolClass }: Props) => {
+const EditFormSchoolClasses = ({ onSuccess, schoolClass, majors }: Props) => {
   const form = useForm<SchoolClassesForm>({
-    name: schoolClass?.name || '',
-    grade: schoolClass?.grade || '',
-    major: schoolClass?.major || '',
-    room: schoolClass?.room || '',
+    name: schoolClass.name,
+    grade: schoolClass.grade,
+    major_id: schoolClass.major_id,
   });
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -24,23 +25,23 @@ const EditFormSchoolClasses = ({ onSuccess, schoolClass }: Props) => {
     if (!result.success) {
       form.clearErrors();
 
-      const errors = result.error.flatten().fieldErrors;
+      result.error.issues.forEach((issue) => {
+        const field = issue.path[0];
 
-      Object.entries(errors).forEach(([field, messages]) => {
-        if (messages?.length) {
-          form.setError(field as keyof SchoolClassesForm, messages[0]);
+        if (field) {
+          form.setError(field as keyof SchoolClassesForm, issue.message);
         }
       });
 
       return;
     }
 
-    form.put(route('school-classes.update', schoolClass?.uuid), {
+    form.put(route('school-classes.update', schoolClass.uuid), {
       onSuccess,
     });
   };
 
-  return <FormSchoolClasses form={form} onSubmit={handleSubmit} />;
+  return <FormSchoolClasses form={form} onSubmit={handleSubmit} majors={majors} />;
 };
 
 export default EditFormSchoolClasses;

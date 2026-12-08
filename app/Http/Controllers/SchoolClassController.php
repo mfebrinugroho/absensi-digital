@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SchoolClassRequest;
+use App\Models\Major;
 use App\Models\SchoolClass;
+use App\Services\MajorService;
 use App\Services\SchoolClassService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,7 +16,7 @@ class SchoolClassController extends Controller
 {
     public function __construct(private readonly SchoolClassService $schoolClassService) {}
 
-    public function index(Request $request): Response
+    public function index(Request $request, MajorService $majorService): Response
     {
         $perPage = $request->integer('per_page', 5);
         $search = $request->string('search')->toString();
@@ -29,13 +31,10 @@ class SchoolClassController extends Controller
                 $sort,
                 $direction
             ),
+            'majors' => $majorService->getAll(),
             'statistics' => [
                 'total_classes' => SchoolClass::count(),
-                'total_majors' => SchoolClass::query()
-                    ->whereNotNull('major')
-                    ->where('major', '!=', '')
-                    ->distinct()
-                    ->count('major'),
+                'total_majors' => Major::count(),
             ],
             'filters' => [
                 'search' => $search,

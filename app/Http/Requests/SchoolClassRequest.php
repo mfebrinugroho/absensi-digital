@@ -22,19 +22,10 @@ class SchoolClassRequest extends FormRequest
      */
     public function rules(): array
     {
-        $schoolClass = $this->route('school_class');
-
         return [
             'name' => ['required', 'string', 'max:50'],
-            'grade' => ['required', 'string', 'max:20'],
-            'major' => ['nullable', 'string', 'max:100'],
-            'room' => [
-                'nullable',
-                'string',
-                'max:50',
-                Rule::unique('school_classes', 'room')
-                    ->ignore($schoolClass?->id),
-            ],
+            'grade' => ['required', 'integer'],
+            'major_id' => ['required', 'integer', 'exists:majors,id'],
         ];
     }
 
@@ -43,13 +34,13 @@ class SchoolClassRequest extends FormRequest
         return [
             'name.required' => 'Nama Kelas wajib diisi.',
             'name.max' => 'Nama Kelas maksimal 50 karakter.',
+
             'grade.required' => 'Kelas wajib diisi.',
-            'grade.max' => 'Kelas maksimal 50 karakter.',
+            'grade.integer' => 'Kelas yang dipilih tidak valid.',
+
             'major.required' => 'Jurusan Kelas wajib diisi.',
-            'major.max' => 'Jurusan Kelas maksimal 50 karakter.',
-            'room.required' => 'Ruang Kelas wajib diisi.',
-            'room.max' => 'Ruang Kelas maksimal 50 karakter.',
-            'room.unique' => 'Ruangan ini sudah digunakan oleh kelas lain.',
+            'major_id.integer' => 'Jurusan kelas yang dipilih tidak valid.',
+            'major_id.exists' => 'Jurusan kelas yang dipilih tidak ditemukan.',
         ];
     }
 }

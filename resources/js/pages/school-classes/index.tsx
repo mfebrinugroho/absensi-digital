@@ -1,5 +1,9 @@
 import StatsCard from '@/components/card/stats-card';
+import CreateFormSchoolClasses from '@/components/form/school-classes/create-form-school-classes';
+import EditFormSchoolClasses from '@/components/form/school-classes/edit-form-school-classes';
 import SearchInput from '@/components/input/search-input';
+import ModalDelete from '@/components/modal/modal-delete';
+import ModalForm from '@/components/modal/modal-form';
 import PaginationTable from '@/components/table/pagination-table';
 import PerPage from '@/components/table/per-page';
 import ListSchoolClass from '@/components/table/school-class/list-school-class';
@@ -7,13 +11,11 @@ import { Button } from '@/components/ui/button';
 import { useDataTable } from '@/hooks/use-data-table';
 import AppLayout from '@/layouts/app-layout';
 import { BreadcrumbItem, ResponsePagination } from '@/types';
+import { Major } from '@/types/major.type';
 import { SchoolClass } from '@/types/school-class.type';
 import { Head, useForm } from '@inertiajs/react';
 import { CirclePlus, Pencil } from 'lucide-react';
 import { useState } from 'react';
-import SchoolClassCreate from './school-class-create';
-import SchoolClassDelete from './school-class-delete';
-import SchoolClassEdit from './school-class-edit';
 
 const breadcrumbs: BreadcrumbItem[] = [
   {
@@ -28,6 +30,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 interface Props {
   schoolClasses: ResponsePagination<SchoolClass>;
+  majors: Major[];
   statistics: {
     total_classes: number;
     total_majors: number;
@@ -40,7 +43,7 @@ interface Props {
   };
 }
 
-const Index = ({ schoolClasses, statistics, filters }: Props) => {
+const Index = ({ schoolClasses, majors, statistics, filters }: Props) => {
   const { search, setSearch, perPage, handlePerPage, handleSort } = useDataTable({
     routeName: 'school-classes.index',
     filters,
@@ -127,16 +130,23 @@ const Index = ({ schoolClasses, statistics, filters }: Props) => {
         </div>
       </div>
 
-      <SchoolClassCreate open={openCreate} onOpenChange={setOpenCreate} />
-      <SchoolClassEdit open={openEdit} onOpenChange={setOpenEdit} schoolClass={selectedSchoolClass} />
+      <ModalForm
+        open={openCreate}
+        onOpenChange={setOpenCreate}
+        title="Tambah Kelas"
+        desc="Lengkapi informasi kelas baru untuk menambahkannya ke data sekolah."
+      >
+        <CreateFormSchoolClasses onSuccess={() => setOpenCreate(false)} majors={majors} />
+      </ModalForm>
 
-      <SchoolClassDelete
-        open={openDel}
-        onOpenChange={setOpenDel}
-        handleDelete={handleDelete}
-        schoolClass={selectedSchoolClass}
-        isDeleting={processing}
-      />
+      <ModalForm open={openEdit} onOpenChange={setOpenEdit} title="Edit Kelas" desc="Perbarui informasi kelas untuk memperbarui data sekolah.">
+        {selectedSchoolClass && <EditFormSchoolClasses onSuccess={() => setOpenEdit(false)} schoolClass={selectedSchoolClass} majors={majors} />}
+      </ModalForm>
+
+      <ModalDelete open={openDel} onOpenChange={setOpenDel} handleDelete={handleDelete} isDeleting={processing} title="Hapus Kelas?">
+        Apakah anda yakin ingin menghapus kelas <span className="font-semibold">{selectedSchoolClass?.name}</span>? Kelas yang sudah dihapus tidak
+        dapat dikembalikan.
+      </ModalDelete>
     </AppLayout>
   );
 };

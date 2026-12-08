@@ -19,17 +19,19 @@ class SchoolClassService
             'name',
             'grade',
             'major',
-            'room',
             'updated_at',
         ];
 
         $query = SchoolClass::query()
+            ->with('major:id,name')
             ->withCount('students')
             ->when($search, function ($query, $search) {
                 $query->where(function ($query) use ($search) {
-                    $query->where('name', 'like', "%{$search}%")
-                        ->orWhere('grade', 'like', "%{$search}%")
-                        ->orWhere('room', 'like', "%{$search}%");
+                    $query->whereLike('name',  "%{$search}%")
+                        ->orWhereLike('grade',  "%{$search}%")
+                        ->orWhereHas('major', function ($query) use ($search) {
+                            $query->whereLike('name',  "%{$search}%");
+                        });
                 });
             });
 
