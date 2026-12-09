@@ -5,10 +5,9 @@ interface StudentQRCodeProps {
   uuid: string;
   name: string;
   grade?: string;
-  room?: string;
 }
 
-export default function StudentQRCode({ uuid, name, grade, room }: StudentQRCodeProps) {
+export default function StudentQRCode({ uuid, name, grade }: StudentQRCodeProps) {
   const downloadQRCode = () => {
     const svg = document.getElementById('student-qr-code');
 
@@ -67,7 +66,7 @@ export default function StudentQRCode({ uuid, name, grade, room }: StudentQRCode
                     <div class="card">
                         ${svgData}
                         <h2>${name}</h2>
-                        <p>${grade ?? ''} ${room ?? ''}</p>
+                        <p>${grade ?? ''}</p>
                     </div>
                     <script>
                         window.onload = () => {
@@ -100,9 +99,7 @@ export default function StudentQRCode({ uuid, name, grade, room }: StudentQRCode
 
         <h3 className="mt-4 font-semibold text-slate-900">{name}</h3>
 
-        <p className="mt-1 text-sm text-slate-500">
-          {grade} {room}
-        </p>
+        <p className="mt-1 text-sm text-slate-500">{grade}</p>
 
         <p className="mt-2 text-center text-xs break-all text-slate-400">{uuid}</p>
       </div>

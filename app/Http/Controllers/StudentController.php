@@ -47,9 +47,6 @@ class StudentController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create(SchoolClassService $schoolClassService): Response
     {
         return Inertia::render('students/create', [
@@ -57,9 +54,6 @@ class StudentController extends Controller
         ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StudentRequest $request)
     {
         $validatedData = $request->validated();
@@ -71,19 +65,6 @@ class StudentController extends Controller
             ->with('success', 'Siswa berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Student $student)
-    {
-        return Inertia::render('students/show', [
-            'student' => $student,
-        ]);
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Student $student, SchoolClassService $schoolClassService)
     {
         return Inertia::render('students/edit', [
@@ -92,9 +73,6 @@ class StudentController extends Controller
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(StudentRequest $request, Student $student): RedirectResponse
     {
         $validatedData = $request->validated();
@@ -106,9 +84,6 @@ class StudentController extends Controller
             ->with('success', 'Siswa berhasil diperbarui.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Student $student): RedirectResponse
     {
         $this->studentService->delete($student);
@@ -145,6 +120,13 @@ class StudentController extends Controller
             'success',
             'Foto profil berhasil diperbarui.'
         );
+    }
+
+    public function qrCodeCard(Student $student)
+    {
+        return Inertia::render('students/qr-code-card', [
+            'student' => $student->load('schoolClass'),
+        ]);
     }
 
     public function faceRegistration(Student $student)

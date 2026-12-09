@@ -3,7 +3,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { ResponsePagination } from '@/types';
 import { Student } from '@/types/student.type';
 import { Link } from '@inertiajs/react';
-import { Camera, ChevronDown, ChevronsUpDown, ChevronUp, Pencil, QrCode, Trash2, Upload } from 'lucide-react';
+import { Camera, ChevronDown, ChevronsUpDown, ChevronUp, IdCard, Pencil, Trash2, Upload } from 'lucide-react';
 
 interface Props {
   students: ResponsePagination<Student>;
@@ -82,14 +82,15 @@ const ListStudent = ({ students, sort, direction, onChange, handleDelete, handle
                   <Button variant="ghost" size="icon" className="h-8 w-8" title="Upload Photo" onClick={() => handlePhoto(student)}>
                     <Upload className="h-4 w-4" />
                   </Button>
+                  <Button variant="ghost" size="icon" className="h-8 w-8" title="Barcode" asChild>
+                    <Link href={route('students.qr-code-card', student.uuid)}>
+                      <IdCard className="h-4 w-4" />
+                    </Link>
+                  </Button>
+
                   <Button variant="ghost" size="icon" className="h-8 w-8" title="Camera" asChild>
                     <Link href={route('students.face-registration', student.uuid)}>
                       <Camera className="h-4 w-4" />
-                    </Link>
-                  </Button>
-                  <Button variant="ghost" size="icon" className="h-8 w-8" title="Barcode" asChild>
-                    <Link href={route('students.show', student.uuid)}>
-                      <QrCode className="h-4 w-4" />
                     </Link>
                   </Button>
                   <Button

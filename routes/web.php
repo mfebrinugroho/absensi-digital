@@ -30,6 +30,7 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('school-classes', SchoolClassController::class);
     Route::resource('students', StudentController::class);
     Route::patch('/students/{student}/photo', [StudentController::class, 'uploadPhoto',])->name('students.upload-photo');
+    Route::get('/students/{student}/qr-code-card', [StudentController::class, 'qrCodeCard',])->name('students.qr-code-card');
 
     Route::get('/students/{student}/face-registration', [StudentController::class, 'faceRegistration'])->name('students.face-registration');
     Route::post('/students/{student}/face-registration', [StudentController::class, 'storeFaceRegistration'])->name('students.face-registration');
