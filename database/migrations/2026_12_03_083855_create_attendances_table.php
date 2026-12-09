@@ -17,7 +17,7 @@ return new class extends Migration
             $table->date('attendance_date');
             $table->time('check_in');
             $table->enum('status', ['present', 'late', 'absent', 'permission', 'sick'])->default('present');
-            $table->decimal('similarity', 6, 4);
+            $table->decimal('similarity', 6, 4)->nullable();
             $table->timestamps();
             $table->unique(['student_id', 'attendance_date']);
         });

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 
 interface ScanResult {
   student: string;
-  time: string;
+  check_in: string;
   status: string;
   message: string;
   success: boolean;
@@ -51,7 +51,7 @@ export default function Scanner() {
 
       const scanResult: ScanResult = {
         student: data.data.student,
-        time: data.data.time,
+        check_in: data.data.check_in,
         status: data.data.status,
         message: data.message,
         success: true,
@@ -76,7 +76,7 @@ export default function Scanner() {
 
       setResult({
         student: 'Tidak diketahui',
-        time: new Date().toLocaleTimeString('id-ID'),
+        check_in: new Date().toLocaleTimeString('id-ID'),
         status: 'failed',
         message,
         success: false,
@@ -277,7 +277,7 @@ export default function Scanner() {
 
                       <div className="flex items-center justify-between text-sm">
                         <span className="text-slate-500">Waktu</span>
-                        <span className="font-medium text-slate-900">{result.time}</span>
+                        <span className="font-medium text-slate-900">{result.check_in}</span>
                       </div>
 
                       <div className="flex items-center justify-between text-sm">
@@ -321,7 +321,7 @@ export default function Scanner() {
 
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium text-slate-900">{scan.student}</p>
-                        <p className="text-xs text-slate-500">{scan.time}</p>
+                        <p className="text-xs text-slate-500">{scan.check_in}</p>
                       </div>
 
                       <span className="text-xs font-medium text-green-600">Hadir</span>

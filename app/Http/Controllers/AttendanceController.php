@@ -48,18 +48,15 @@ class AttendanceController extends Controller
             ],
         ]);
 
-        $student = Student::where(
-            'uuid',
-            $validated['uuid']
-        )->firstOrFail();
+        $student = Student::where('uuid', $validated['uuid'])->firstOrFail();
 
         $attendance = Attendance::firstOrCreate(
             [
                 'student_id' => $student->id,
-                'date' => now()->toDateString(),
+                'attendance_date' => now()->toDateString(),
             ],
             [
-                'time' => now()->format('H:i:s'),
+                'check_in' => now()->format('H:i:s'),
                 'status' => 'present',
             ]
         );
@@ -76,7 +73,7 @@ class AttendanceController extends Controller
             'message' => 'Absensi berhasil dicatat.',
             'data' => [
                 'student' => $student->name,
-                'time' => $attendance->time,
+                'check_in' => $attendance->check_in,
                 'status' => $attendance->status,
             ],
         ]);

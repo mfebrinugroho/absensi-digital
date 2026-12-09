@@ -9,7 +9,7 @@ class Attendance extends Model
     protected $fillable = [
         'student_id',
         'attendance_date',
-        'time',
+        'check_in',
         'status',
         'similarity'
     ];
