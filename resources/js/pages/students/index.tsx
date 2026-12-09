@@ -4,6 +4,7 @@ import PaginationTable from '@/components/table/pagination-table';
 import PerPage from '@/components/table/per-page';
 import ListStudent from '@/components/table/student/list-student';
 import { Button } from '@/components/ui/button';
+import UploadPhotoDialog from '@/components/upload-photo-dialog';
 import { useDataTable } from '@/hooks/use-data-table';
 import AppLayout from '@/layouts/app-layout';
 import { BreadcrumbItem, ResponsePagination } from '@/types';
@@ -43,11 +44,18 @@ const Index = ({ students, filters }: Props) => {
 
   const { delete: destroy, processing } = useForm();
   const [openDel, setOpenDel] = useState(false);
+  const [openPhoto, setOpenPhoto] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
 
   const handleOpenDelete = (student: Student) => {
     setSelectedStudent(student);
+    console.log(student);
     setOpenDel(true);
+  };
+
+  const handleOpenPhoto = (student: Student) => {
+    setSelectedStudent(student);
+    setOpenPhoto(true);
   };
 
   const handleDelete = () => {
@@ -88,7 +96,14 @@ const Index = ({ students, filters }: Props) => {
         </div>
 
         <div className="overflow-hidden rounded-xl border shadow-md dark:border-white/20 dark:shadow-black/80">
-          <ListStudent students={students} sort={filters.sort} direction={filters.direction} onChange={handleSort} handleDelete={handleOpenDelete} />
+          <ListStudent
+            students={students}
+            sort={filters.sort}
+            direction={filters.direction}
+            onChange={handleSort}
+            handleDelete={handleOpenDelete}
+            handlePhoto={handleOpenPhoto}
+          />
         </div>
 
         <div className="flex items-center justify-between gap-2">
@@ -101,6 +116,18 @@ const Index = ({ students, filters }: Props) => {
         Apakah anda yakin ingin menghapus siswa <span className="font-semibold">{selectedStudent?.name}</span>? Siswa yang sudah dihapus tidak dapat
         dikembalikan.
       </ModalDelete>
+
+      {selectedStudent && (
+        <UploadPhotoDialog
+          open={openPhoto}
+          uploadUrl={route('students.upload-photo', selectedStudent.uuid)}
+          reloadProps={['students']}
+          onOpenChange={setOpenPhoto}
+          title="Upload Foto Siswa"
+          desc="Unggah foto untuk memperbarui foto siswa."
+          photo_url={selectedStudent.photo_url}
+        />
+      )}
     </AppLayout>
   );
 };

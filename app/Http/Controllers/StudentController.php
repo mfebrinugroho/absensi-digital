@@ -6,12 +6,12 @@ use App\Http\Requests\StudentRequest;
 use App\Models\Attendance;
 use App\Models\Student;
 use App\Services\FaceRecognitionService;
+use App\Services\FileUploadService;
 use App\Services\SchoolClassService;
 use App\Services\StudentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -116,6 +116,35 @@ class StudentController extends Controller
         return redirect()
             ->route('students.index')
             ->with('success', 'Siswa berhasil dihapus.');
+    }
+
+    public function uploadPhoto(Request $request, Student $student, FileUploadService $fileUploadService)
+    {
+        $request->validate([
+            'photo' => [
+                'required',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:1024',
+            ],
+        ]);
+
+        $file = $request->file('photo');
+
+        $newPath = $fileUploadService->replace(
+            $student->photo,
+            $file,
+            "absence-digital/students"
+        );
+
+        $student->update([
+            'photo' => $newPath,
+        ]);
+
+        return back()->with(
+            'success',
+            'Foto profil berhasil diperbarui.'
+        );
     }
 
     public function faceRegistration(Student $student)

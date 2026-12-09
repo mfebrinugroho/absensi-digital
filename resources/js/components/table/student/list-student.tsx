@@ -3,7 +3,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { ResponsePagination } from '@/types';
 import { Student } from '@/types/student.type';
 import { Link } from '@inertiajs/react';
-import { Camera, ChevronDown, ChevronsUpDown, ChevronUp, Pencil, QrCode, Trash2 } from 'lucide-react';
+import { Camera, ChevronDown, ChevronsUpDown, ChevronUp, Pencil, QrCode, Trash2, Upload } from 'lucide-react';
 
 interface Props {
   students: ResponsePagination<Student>;
@@ -11,9 +11,10 @@ interface Props {
   direction?: string;
   onChange: (value: string) => void;
   handleDelete: (student: Student) => void;
+  handlePhoto: (student: Student) => void;
 }
 
-const ListStudent = ({ students, sort, direction, onChange, handleDelete }: Props) => {
+const ListStudent = ({ students, sort, direction, onChange, handleDelete, handlePhoto }: Props) => {
   const headerColumns = [
     { key: 'number', label: '#', sortable: false, className: 'w-16' },
     { key: 'nis', label: 'NIS', sortable: true },
@@ -77,6 +78,9 @@ const ListStudent = ({ students, sort, direction, onChange, handleDelete }: Prop
                     <Link href={route('students.edit', student.uuid)}>
                       <Pencil className="h-4 w-4" />
                     </Link>
+                  </Button>
+                  <Button variant="ghost" size="icon" className="h-8 w-8" title="Upload Photo" onClick={() => handlePhoto(student)}>
+                    <Upload className="h-4 w-4" />
                   </Button>
                   <Button variant="ghost" size="icon" className="h-8 w-8" title="Camera" asChild>
                     <Link href={route('students.face-registration', student.uuid)}>

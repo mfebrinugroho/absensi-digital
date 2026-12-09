@@ -9,6 +9,7 @@ export interface Student {
   school_class_id: number;
   school_class: SchoolClass;
   photo: string;
+  photo_url: string;
   status: string;
   created_at: string;
   updated_at: string;

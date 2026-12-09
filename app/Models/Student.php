@@ -22,6 +22,19 @@ class Student extends Model
         'face_embedding'
     ];
 
+    protected $appends = [
+        'photo_url',
+    ];
+
+    public function getPhotoUrlAttribute(): string
+    {
+        $photoPath = $this->photo
+            ?: 'absence-digital/user-photo.png';
+
+        return rtrim(config('filesystems.disks.r2.url'), '/')
+            . '/' . $photoPath;
+    }
+
     protected static function booted(): void
     {
         static::creating(function ($schoolClass) {
